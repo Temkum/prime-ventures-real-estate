@@ -8,22 +8,22 @@ const properties = [
     image: propertyVilla,
     category: "Residential",
     title: "Luxury Villa Collection",
-    location: "Victoria Island, Lagos",
-    price: "From $850,000",
+    location: "Limbe, Southwest Region",
+    price: "From 150,000,000 FCFA",
   },
   {
     image: propertyApartments,
     category: "Apartments",
     title: "Modern Living Complex",
-    location: "Ikoyi, Lagos",
-    price: "From $320,000",
+    location: "Buea, Southwest Region",
+    price: "From 85,000,000 FCFA",
   },
   {
     image: propertyCommercial,
     category: "Commercial",
     title: "Premium Office Tower",
-    location: "Central Business District",
-    price: "From $2.1M",
+    location: "Molyko, Buea",
+    price: "From 350,000,000 FCFA",
   },
 ];
 

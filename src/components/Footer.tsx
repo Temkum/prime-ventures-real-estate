@@ -8,6 +8,7 @@ const Footer = () => {
             <a href="#" className="inline-block mb-4">
               <span className="font-display text-xl font-semibold tracking-wide text-foreground">
                 PRIME<span className="text-gold">VENTURES</span>
+                <span className="text-xs text-cream-muted ml-1">Holdings Ltd.</span>
               </span>
             </a>
             <p className="font-body text-cream-muted text-sm max-w-sm leading-relaxed">
@@ -54,7 +55,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="font-body text-sm text-cream-muted">
-            © {new Date().getFullYear()} Prime Ventures Holding. All rights reserved.
+            © {new Date().getFullYear()} Prime Ventures Holdings Ltd. All rights reserved.
           </p>
           <div className="flex gap-6">
             <a href="#" className="font-body text-sm text-cream-muted hover:text-gold transition-colors">

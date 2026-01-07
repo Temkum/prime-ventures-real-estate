@@ -37,8 +37,8 @@ const Contact = () => {
                 <div>
                   <p className="font-display text-lg mb-1">Office Location</p>
                   <p className="font-body text-cream-muted">
-                    Plot 42, Victoria Island<br />
-                    Lagos, Nigeria
+                    Molyko, Buea<br />
+                    Southwest Region, Cameroon
                   </p>
                 </div>
               </div>
@@ -48,7 +48,7 @@ const Contact = () => {
                 <div>
                   <p className="font-display text-lg mb-1">Phone</p>
                   <p className="font-body text-cream-muted">
-                    +234 800 123 4567
+                    +237 6XX XXX XXX
                   </p>
                 </div>
               </div>
@@ -58,7 +58,7 @@ const Contact = () => {
                 <div>
                   <p className="font-display text-lg mb-1">Email</p>
                   <p className="font-body text-cream-muted">
-                    info@primeventuresholding.com
+                    info@primeventuresholdingsltd.com
                   </p>
                 </div>
               </div>
@@ -107,7 +107,7 @@ const Contact = () => {
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 className="w-full px-4 py-3 bg-charcoal-light border border-border text-foreground font-body focus:border-gold focus:outline-none transition-colors"
-                placeholder="+234 800 000 0000"
+                placeholder="+237 6XX XXX XXX"
               />
             </div>
 

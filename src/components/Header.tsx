@@ -18,8 +18,7 @@ const Header = () => {
           {/* Logo */}
           <a href="#" className="flex items-center gap-2">
             <span className="font-display text-xl md:text-2xl font-semibold tracking-wide text-foreground">
-              PRIME<span className="text-gold">VENTURES</span>
-              <span className="text-xs text-cream-muted ml-1">Holdings Ltd.</span>
+              PRIME<span className="text-gold">VENTURES</span>HOLDINGSLTD
             </span>
           </a>
 

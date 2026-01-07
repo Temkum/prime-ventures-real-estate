@@ -7,8 +7,7 @@ const Footer = () => {
           <div className="md:col-span-2">
             <a href="#" className="inline-block mb-4">
               <span className="font-display text-xl font-semibold tracking-wide text-foreground">
-                PRIME<span className="text-gold">VENTURES</span>
-                <span className="text-xs text-cream-muted ml-1">Holdings Ltd.</span>
+                PRIME<span className="text-gold">VENTURES</span>HOLDINGSLTD
               </span>
             </a>
             <p className="font-body text-cream-muted text-sm max-w-sm leading-relaxed">
@@ -66,6 +65,9 @@ const Footer = () => {
             </a>
             <a href="#" className="font-body text-sm text-cream-muted hover:text-gold transition-colors">
               Instagram
+            </a>
+            <a href="#" className="font-body text-sm text-cream-muted hover:text-gold transition-colors">
+              TikTok
             </a>
           </div>
         </div>

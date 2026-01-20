@@ -43,11 +43,11 @@
     --charcoal-light: 192 20% 18%;
     --cream: 45 20% 95%;
     --cream-muted: 45 10% 75%;
-    
+
     /* Typography */
     --font-display: 'Playfair Display', serif;
     --font-body: 'Inter', sans-serif;
-    
+
     /* Shadows */
     --shadow-subtle: 0 4px 20px -4px hsl(192 25% 5% / 0.5);
     --shadow-elevated: 0 12px 40px -8px hsl(192 25% 5% / 0.6);
@@ -106,7 +106,12 @@
     @apply bg-background text-foreground font-body antialiased;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-display);
   }
 }
@@ -115,7 +120,7 @@
   .font-display {
     font-family: var(--font-display);
   }
-  
+
   .font-body {
     font-family: var(--font-body);
   }
@@ -215,4 +220,8 @@
   .animation-delay-500 {
     animation-delay: 500ms;
   }
+}
+
+.holdings {
+  font-size: 0.65rem;
 }

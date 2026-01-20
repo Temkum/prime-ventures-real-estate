@@ -1,14 +1,14 @@
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useState } from 'react';
+import { Menu, X } from 'lucide-react';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navLinks = [
-    { label: "Services", href: "#services" },
-    { label: "Properties", href: "#properties" },
-    { label: "About", href: "#about" },
-    { label: "Contact", href: "#contact" },
+    { label: 'Services', href: '#services' },
+    { label: 'Properties', href: '#properties' },
+    { label: 'About', href: '#about' },
+    { label: 'Contact', href: '#contact' },
   ];
 
   return (
@@ -18,7 +18,10 @@ const Header = () => {
           {/* Logo */}
           <a href="#" className="flex items-center gap-2">
             <span className="font-display text-xl md:text-2xl font-semibold tracking-wide text-foreground">
-              PRIME<span className="text-gold">VENTURES</span>HOLDINGSLTD
+              PRIME<span className="text-gold">VENTURES</span>
+            </span>
+            <span className="text-xs text-cream-muted mt-2 holdings">
+              HOLDINGS LTD
             </span>
           </a>
 

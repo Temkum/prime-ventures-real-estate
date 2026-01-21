@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
 const Header = () => {
@@ -6,7 +7,7 @@ const Header = () => {
 
   const navLinks = [
     { label: 'Services', href: '#services' },
-    { label: 'Properties', href: '#properties' },
+    { label: 'Properties', href: '/properties' },
     { label: 'About', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ];
@@ -16,25 +17,35 @@ const Header = () => {
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <a href="#" className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2">
             <span className="font-display text-xl md:text-2xl font-semibold tracking-wide text-foreground">
               PRIME<span className="text-gold">VENTURES</span>
             </span>
             <span className="text-xs text-cream-muted mt-2 holdings">
               HOLDINGS LTD
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="font-body text-sm font-medium text-cream-muted hover:text-gold transition-colors duration-300"
-              >
-                {link.label}
-              </a>
+              link.href.startsWith('/') ? (
+                <Link
+                  key={link.label}
+                  to={link.href}
+                  className="font-body text-sm font-medium text-cream-muted hover:text-gold transition-colors duration-300"
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="font-body text-sm font-medium text-cream-muted hover:text-gold transition-colors duration-300"
+                >
+                  {link.label}
+                </a>
+              )
             ))}
             <a
               href="#contact"
@@ -58,14 +69,25 @@ const Header = () => {
           <nav className="md:hidden pt-6 pb-4 border-t border-border mt-4">
             <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className="font-body text-base text-cream-muted hover:text-gold transition-colors"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {link.label}
-                </a>
+                link.href.startsWith('/') ? (
+                  <Link
+                    key={link.label}
+                    to={link.href}
+                    className="font-body text-base text-cream-muted hover:text-gold transition-colors"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                ) : (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    className="font-body text-base text-cream-muted hover:text-gold transition-colors"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {link.label}
+                  </a>
+                )
               ))}
               <a
                 href="#contact"

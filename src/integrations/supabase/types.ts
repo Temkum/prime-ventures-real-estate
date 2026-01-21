@@ -14,7 +14,75 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      properties: {
+        Row: {
+          address: string | null
+          area_sqm: number | null
+          bathrooms: number | null
+          bedrooms: number | null
+          city: string | null
+          country: string
+          created_at: string
+          currency: string
+          description: string | null
+          display_property: boolean
+          featured_image_url: string | null
+          id: string
+          latitude: number | null
+          longitude: number | null
+          price: number
+          status: string
+          title: string
+          type: string
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          address?: string | null
+          area_sqm?: number | null
+          bathrooms?: number | null
+          bedrooms?: number | null
+          city?: string | null
+          country?: string
+          created_at?: string
+          currency?: string
+          description?: string | null
+          display_property?: boolean
+          featured_image_url?: string | null
+          id?: string
+          latitude?: number | null
+          longitude?: number | null
+          price: number
+          status?: string
+          title: string
+          type: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          address?: string | null
+          area_sqm?: number | null
+          bathrooms?: number | null
+          bedrooms?: number | null
+          city?: string | null
+          country?: string
+          created_at?: string
+          currency?: string
+          description?: string | null
+          display_property?: boolean
+          featured_image_url?: string | null
+          id?: string
+          latitude?: number | null
+          longitude?: number | null
+          price?: number
+          status?: string
+          title?: string
+          type?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

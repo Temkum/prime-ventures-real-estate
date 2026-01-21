@@ -40,7 +40,7 @@ const Properties = () => {
             </h2>
           </div>
           <a
-            href="#contact"
+            href="/properties"
             className="font-body text-sm font-medium text-gold hover:text-gold-light transition-colors flex items-center gap-2 group"
           >
             View All Properties

@@ -10,7 +10,7 @@ export async function uploadImage(file: File, userId: string): Promise<string> {
 
   // Upload
   const { error } = await supabase.storage
-    .from('property-images')
+    .from('property-files')
     .upload(filePath, file, {
       cacheControl: '3600',
       upsert: true,
@@ -24,7 +24,7 @@ export async function uploadImage(file: File, userId: string): Promise<string> {
   // Retrieve public URL
   const {
     data: { publicUrl },
-  } = supabase.storage.from('property-images').getPublicUrl(filePath);
+  } = supabase.storage.from('property-files').getPublicUrl(filePath);
 
   return publicUrl;
 }

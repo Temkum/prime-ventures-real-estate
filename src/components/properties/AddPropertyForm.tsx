@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
 import { propertySchema, PropertyFormValues } from '@/schemas/property';
 import { uploadImage } from '@/utils/uploadImage';
+import { uploadVideo } from '@/utils/uploadVideo';
 import { createProperty, updateProperty } from '@/api/properties';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
@@ -12,16 +12,24 @@ import { supabase } from '@/integrations/supabase/client';
 interface AddPropertyFormProps {
   mode: 'create' | 'edit';
   initialValues?: Partial<
-    PropertyFormValues & { id: string; featured_image_url?: string }
+    PropertyFormValues & {
+      id: string;
+      featured_image_url?: string;
+      video_url?: string;
+    }
   >;
 }
 
 export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
   const navigate = useNavigate();
   const { toast } = useToast();
-  const [preview, setPreview] = useState<string | null>(
+  const [imagePreview, setImagePreview] = useState<string | null>(
     initialValues?.featured_image_url ?? null,
   );
+  const [videoPreview, setVideoPreview] = useState<string | null>(
+    initialValues?.video_url ?? null,
+  );
+  const [isUploading, setIsUploading] = useState(false);
 
   const {
     register,
@@ -50,6 +58,7 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
   });
 
   const imageFile = watch('featured_image_file');
+  const videoFile = watch('video_file');
 
   const onSubmit = async (values: PropertyFormValues) => {
     console.log('Form submitted with values:', values);
@@ -61,6 +70,8 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
       } = await supabase.auth.getUser();
       if (authError || !user) throw authError ?? new Error('Not authenticated');
 
+      setIsUploading(true);
+
       // Upload image if file selected
       let imageUrl = initialValues?.featured_image_url ?? null;
       if (values.featured_image_file && values.featured_image_file.size > 0) {
@@ -68,13 +79,36 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
           imageUrl = await uploadImage(values.featured_image_file, user.id);
         } catch (uploadError) {
           console.error('Image upload failed:', uploadError);
-          // Continue without image if upload fails
           toast({
-            title: 'Warning',
+            title: 'Image Upload Failed',
             description:
-              'Image upload failed, but property was created without image.',
-            variant: 'default',
+              uploadError instanceof Error
+                ? uploadError.message
+                : 'Failed to upload image',
+            variant: 'destructive',
           });
+          setIsUploading(false);
+          return; // Stop submission if image upload fails
+        }
+      }
+
+      // Upload video if file selected
+      let videoUrl = initialValues?.video_url ?? null;
+      if (values.video_file && values.video_file.size > 0) {
+        try {
+          videoUrl = await uploadVideo(values.video_file, user.id);
+        } catch (uploadError) {
+          console.error('Video upload failed:', uploadError);
+          toast({
+            title: 'Video Upload Failed',
+            description:
+              uploadError instanceof Error
+                ? uploadError.message
+                : 'Failed to upload video',
+            variant: 'destructive',
+          });
+          setIsUploading(false);
+          return; // Stop submission if video upload fails
         }
       }
 
@@ -94,6 +128,7 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
         latitude: values.latitude ?? null,
         longitude: values.longitude ?? null,
         featured_image_url: imageUrl,
+        video_url: videoUrl,
         user_id: user.id,
       } as const;
 
@@ -120,6 +155,8 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
         description: errorMessage,
         variant: 'destructive',
       });
+    } finally {
+      setIsUploading(false);
     }
   };
 
@@ -129,8 +166,30 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
     if (file) {
       setValue('featured_image_file', file as File);
       const url = URL.createObjectURL(file);
-      setPreview(url);
+      setImagePreview(url);
     }
+  };
+
+  // Preview video when file selected
+  const handleVideoChange: React.ChangeEventHandler<HTMLInputElement> = (e) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setValue('video_file', file as File);
+      const url = URL.createObjectURL(file);
+      setVideoPreview(url);
+    }
+  };
+
+  // Clear image
+  const handleClearImage = () => {
+    setValue('featured_image_file', null);
+    setImagePreview(null);
+  };
+
+  // Clear video
+  const handleClearVideo = () => {
+    setValue('video_file', null);
+    setVideoPreview(null);
   };
 
   return (
@@ -181,7 +240,9 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="md:col-span-1">
-              <label className="block mb-2 text-sm font-medium">Price *</label>
+              <label className="block mb-2 text-sm font-medium">
+                Price <span className="danger">*</span>
+              </label>
               <input
                 type="number"
                 className="w-full px-4 py-3 bg-charcoal-light border border-border rounded-lg text-foreground focus:ring-2 focus:ring-gold outline-none"
@@ -302,79 +363,172 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
           <h3 className="text-lg font-semibold text-gold border-b border-border pb-2">
             Media
           </h3>
-          <div className="flex flex-col items-center justify-center w-full">
-            <label className="flex flex-col items-center justify-center w-full h-64 border-2 border-border border-dashed rounded-lg cursor-pointer bg-charcoal-light hover:bg-opacity-80 transition-all">
-              <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                {preview ? (
-                  <img
-                    src={preview}
-                    alt="preview"
-                    className="h-48 w-full object-contain mb-2 rounded"
-                  />
-                ) : (
-                  <>
-                    <svg
-                      className="w-8 h-8 mb-4 text-gold"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
-                      ></path>
-                    </svg>
-                    <p className="mb-2 text-sm text-foreground">
-                      <span className="font-semibold">Click to upload</span>{' '}
-                      featured image
-                    </p>
-                    <p className="text-xs text-gray-400">
-                      PNG, JPG or WEBP (MAX. 800x400px)
-                    </p>
-                  </>
-                )}
-              </div>
-              <input
-                type="file"
-                className="hidden"
-                accept="image/*"
-                onChange={handleImageChange}
-              />
+
+          {/* Image Upload */}
+          <div className="space-y-2">
+            <label className="block text-sm font-medium">
+              Featured Image (Optional)
             </label>
+            <div className="flex flex-col items-center justify-center w-full">
+              <label className="flex flex-col items-center justify-center w-full h-64 border-2 border-border border-dashed rounded-lg cursor-pointer bg-charcoal-light hover:bg-opacity-80 transition-all">
+                <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                  {imagePreview ? (
+                    <div className="relative">
+                      <img
+                        src={imagePreview}
+                        alt="preview"
+                        className="h-48 w-full object-contain mb-2 rounded"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleClearImage}
+                        className="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600"
+                      >
+                        <svg
+                          className="w-4 h-4"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M6 18L18 6M6 6l12 12"
+                          />
+                        </svg>
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <svg
+                        className="w-8 h-8 mb-4 text-gold"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
+                        ></path>
+                      </svg>
+                      <p className="mb-2 text-sm text-foreground">
+                        <span className="font-semibold">Click to upload</span>{' '}
+                        featured image
+                      </p>
+                      <p className="text-xs text-gray-400">
+                        PNG, JPG, WEBP (MAX. 5MB)
+                      </p>
+                    </>
+                  )}
+                </div>
+                <input
+                  type="file"
+                  className="hidden"
+                  accept="image/jpeg,image/jpg,image/png,image/webp"
+                  onChange={handleImageChange}
+                />
+              </label>
+              {errors.featured_image_file && (
+                <p className="text-red-500 text-xs mt-1">
+                  {errors.featured_image_file.message}
+                </p>
+              )}
+            </div>
+          </div>
+
+          {/* Video Upload */}
+          <div className="space-y-2">
+            <label className="block text-sm font-medium">
+              Property Video (Optional)
+            </label>
+            <div className="flex flex-col items-center justify-center w-full">
+              <label className="flex flex-col items-center justify-center w-full h-64 border-2 border-border border-dashed rounded-lg cursor-pointer bg-charcoal-light hover:bg-opacity-80 transition-all">
+                <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                  {videoPreview ? (
+                    <div className="relative">
+                      <video
+                        src={videoPreview}
+                        controls
+                        className="h-48 w-full object-contain mb-2 rounded"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleClearVideo}
+                        className="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600"
+                      >
+                        <svg
+                          className="w-4 h-4"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M6 18L18 6M6 6l12 12"
+                          />
+                        </svg>
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <svg
+                        className="w-8 h-8 mb-4 text-gold"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
+                        ></path>
+                      </svg>
+                      <p className="mb-2 text-sm text-foreground">
+                        <span className="font-semibold">Click to upload</span>{' '}
+                        property video
+                      </p>
+                      <p className="text-xs text-gray-400">
+                        MP4, WEBM (MAX. 50MB)
+                      </p>
+                    </>
+                  )}
+                </div>
+                <input
+                  type="file"
+                  className="hidden"
+                  accept="video/mp4,video/webm"
+                  onChange={handleVideoChange}
+                />
+              </label>
+              {errors.video_file && (
+                <p className="text-red-500 text-xs mt-1">
+                  {errors.video_file.message}
+                </p>
+              )}
+            </div>
           </div>
         </section>
 
-        {/* Actions */}
         <div className="pt-6 space-y-4">
           <button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isSubmitting || isUploading}
             className="w-full py-4 bg-gold hover:bg-yellow-600 text-charcoal font-bold text-lg rounded-lg shadow-lg hover:shadow-gold/20 transform hover:-translate-y-1 transition-all duration-200 disabled:opacity-50 disabled:translate-y-0"
           >
-            {isSubmitting
+            {isSubmitting || isUploading
               ? 'Processing...'
               : mode === 'create'
                 ? 'Publish Listing'
                 : 'Update Property'}
           </button>
-
-          {/* Debug button - remove in production */}
-          {process.env.NODE_ENV === 'development' && (
-            <button
-              type="button"
-              onClick={() => {
-                console.log('Form errors:', errors);
-                console.log('Form values:', watch());
-                handleSubmit((data) => console.log('Valid form data:', data))();
-              }}
-              className="w-full py-2 bg-gray-600 hover:bg-gray-700 text-white text-sm rounded-lg"
-            >
-              Debug Form
-            </button>
-          )}
         </div>
       </form>
     </div>

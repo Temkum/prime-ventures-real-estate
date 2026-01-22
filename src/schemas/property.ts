@@ -35,10 +35,28 @@ export const propertySchema = z.object({
   featured_image_file: z
     .instanceof(File, { message: 'Invalid image file' })
     .refine(
-      (file) => file.size <= 5 * 1024 * 1024, // 5MB
-      'Image must be less than 5MB',
+      (file) => file.size <= 10 * 1024 * 1024,
+      'Image must be less than 10MB',
     )
-    .refine((file) => file.type.startsWith('image/'), 'File must be an image')
+    .refine(
+      (file) =>
+        ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(
+          file.type,
+        ),
+      'Image must be JPG, PNG, or WEBP format',
+    )
+    .optional()
+    .nullable(),
+  video_file: z
+    .instanceof(File, { message: 'Invalid video file' })
+    .refine(
+      (file) => file.size <= 50 * 1024 * 1024, // 50MB
+      'Video must be less than 50MB',
+    )
+    .refine(
+      (file) => ['video/mp4', 'video/webm'].includes(file.type),
+      'Video must be MP4 or WEBM format',
+    )
     .optional()
     .nullable(),
   latitude: z.number().optional(),

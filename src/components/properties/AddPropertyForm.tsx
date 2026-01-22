@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { propertySchema, PropertyFormValues } from '@/schemas/property';
@@ -31,12 +31,14 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
   );
   const [isUploading, setIsUploading] = useState(false);
 
+  const imageInputRef = useRef<HTMLInputElement>(null);
+  const videoInputRef = useRef<HTMLInputElement>(null);
+
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
     setValue,
-    watch,
   } = useForm<PropertyFormValues>({
     resolver: zodResolver(propertySchema),
     defaultValues: {
@@ -56,9 +58,6 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
       longitude: initialValues?.longitude ?? undefined,
     },
   });
-
-  const imageFile = watch('featured_image_file');
-  const videoFile = watch('video_file');
 
   const onSubmit = async (values: PropertyFormValues) => {
     console.log('Form submitted with values:', values);
@@ -163,35 +162,38 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
   // Preview image when file selected
   const handleImageChange: React.ChangeEventHandler<HTMLInputElement> = (e) => {
     const file = e.target.files?.[0];
-    if (file) {
-      setValue('featured_image_file', file as File);
-      const url = URL.createObjectURL(file);
-      setImagePreview(url);
-    }
+    if (!file) return;
+
+    setValue('featured_image_file', file, { shouldValidate: true });
+    setImagePreview(URL.createObjectURL(file));
+    // Optional: clear native input value so same file can be selected again
+    e.target.value = '';
   };
 
-  // Preview video when file selected
   const handleVideoChange: React.ChangeEventHandler<HTMLInputElement> = (e) => {
     const file = e.target.files?.[0];
-    if (file) {
-      setValue('video_file', file as File);
-      const url = URL.createObjectURL(file);
-      setVideoPreview(url);
-    }
+    if (!file) return;
+
+    setValue('video_file', file, { shouldValidate: true });
+    setVideoPreview(URL.createObjectURL(file));
+    e.target.value = '';
   };
 
-  // Clear image
-  const handleClearImage = () => {
+  const handleClearImage = (e: React.MouseEvent) => {
+    e.preventDefault(); // Prevent triggering the parent label's file dialog [cite: 72]
+    e.stopPropagation();
     setValue('featured_image_file', null);
     setImagePreview(null);
+    if (imageInputRef.current) imageInputRef.current.value = ''; // [cite: 43]
   };
 
-  // Clear video
-  const handleClearVideo = () => {
+  const handleClearVideo = (e: React.MouseEvent) => {
+    e.preventDefault(); // Prevent triggering the parent label's file dialog [cite: 91]
+    e.stopPropagation();
     setValue('video_file', null);
     setVideoPreview(null);
+    if (videoInputRef.current) videoInputRef.current.value = ''; // [cite: 44]
   };
-
   return (
     <div className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 bg-charcoal border border-border rounded-xl shadow-2xl">
       <div className="mb-8">
@@ -364,28 +366,28 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
             Media
           </h3>
 
-          {/* Image Upload */}
+          {/* Featured Image */}
           <div className="space-y-2">
             <label className="block text-sm font-medium">
               Featured Image (Optional)
             </label>
             <div className="flex flex-col items-center justify-center w-full">
-              <label className="flex flex-col items-center justify-center w-full h-64 border-2 border-border border-dashed rounded-lg cursor-pointer bg-charcoal-light hover:bg-opacity-80 transition-all">
-                <div className="flex flex-col items-center justify-center pt-5 pb-6">
+              <label className="flex flex-col items-center justify-center w-full h-64 border-2 border-border border-dashed rounded-lg cursor-pointer bg-charcoal-light hover:bg-opacity-80 transition-all relative">
+                <div className="flex flex-col items-center justify-center pt-5 pb-6 w-full h-full">
                   {imagePreview ? (
-                    <div className="relative">
+                    <div className="relative w-full h-full flex items-center justify-center p-4">
                       <img
                         src={imagePreview}
                         alt="preview"
-                        className="h-48 w-full object-contain mb-2 rounded"
+                        className="max-h-48 w-full object-contain rounded"
                       />
                       <button
                         type="button"
                         onClick={handleClearImage}
-                        className="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600"
+                        className="absolute top-2 right-2 bg-red-600 hover:bg-red-700 text-white rounded-full p-1.5 shadow-md z-20"
                       >
                         <svg
-                          className="w-4 h-4"
+                          className="w-5 h-5"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -393,7 +395,7 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
                           <path
                             strokeLinecap="round"
                             strokeLinejoin="round"
-                            strokeWidth={2}
+                            strokeWidth={2.5}
                             d="M6 18L18 6M6 6l12 12"
                           />
                         </svg>
@@ -402,30 +404,30 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
                   ) : (
                     <>
                       <svg
-                        className="w-8 h-8 mb-4 text-gold"
+                        className="w-10 h-10 mb-4 text-gold"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
-                        xmlns="http://www.w3.org/2000/svg"
                       >
                         <path
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          strokeWidth="2"
+                          strokeWidth={2}
                           d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
-                        ></path>
+                        />
                       </svg>
                       <p className="mb-2 text-sm text-foreground">
                         <span className="font-semibold">Click to upload</span>{' '}
                         featured image
                       </p>
                       <p className="text-xs text-gray-400">
-                        PNG, JPG, WEBP (MAX. 5MB)
+                        JPG, PNG, WEBP • max 5MB
                       </p>
                     </>
                   )}
                 </div>
                 <input
+                  ref={imageInputRef}
                   type="file"
                   className="hidden"
                   accept="image/jpeg,image/jpg,image/png,image/webp"
@@ -433,35 +435,35 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
                 />
               </label>
               {errors.featured_image_file && (
-                <p className="text-red-500 text-xs mt-1">
+                <p className="text-red-500 text-xs mt-1.5">
                   {errors.featured_image_file.message}
                 </p>
               )}
             </div>
           </div>
 
-          {/* Video Upload */}
+          {/* Property Video */}
           <div className="space-y-2">
             <label className="block text-sm font-medium">
               Property Video (Optional)
             </label>
             <div className="flex flex-col items-center justify-center w-full">
-              <label className="flex flex-col items-center justify-center w-full h-64 border-2 border-border border-dashed rounded-lg cursor-pointer bg-charcoal-light hover:bg-opacity-80 transition-all">
-                <div className="flex flex-col items-center justify-center pt-5 pb-6">
+              <label className="flex flex-col items-center justify-center w-full h-64 border-2 border-border border-dashed rounded-lg cursor-pointer bg-charcoal-light hover:bg-opacity-80 transition-all relative">
+                <div className="flex flex-col items-center justify-center pt-5 pb-6 w-full h-full">
                   {videoPreview ? (
-                    <div className="relative">
+                    <div className="relative w-full h-full flex items-center justify-center p-4">
                       <video
                         src={videoPreview}
                         controls
-                        className="h-48 w-full object-contain mb-2 rounded"
+                        className="max-h-48 w-full object-contain rounded"
                       />
                       <button
                         type="button"
                         onClick={handleClearVideo}
-                        className="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600"
+                        className="absolute top-2 right-2 bg-red-600 hover:bg-red-700 text-white rounded-full p-1.5 shadow-md z-20"
                       >
                         <svg
-                          className="w-4 h-4"
+                          className="w-5 h-5"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -469,7 +471,7 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
                           <path
                             strokeLinecap="round"
                             strokeLinejoin="round"
-                            strokeWidth={2}
+                            strokeWidth={2.5}
                             d="M6 18L18 6M6 6l12 12"
                           />
                         </svg>
@@ -478,30 +480,30 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
                   ) : (
                     <>
                       <svg
-                        className="w-8 h-8 mb-4 text-gold"
+                        className="w-10 h-10 mb-4 text-gold"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
-                        xmlns="http://www.w3.org/2000/svg"
                       >
                         <path
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          strokeWidth="2"
+                          strokeWidth={2}
                           d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
-                        ></path>
+                        />
                       </svg>
                       <p className="mb-2 text-sm text-foreground">
                         <span className="font-semibold">Click to upload</span>{' '}
                         property video
                       </p>
                       <p className="text-xs text-gray-400">
-                        MP4, WEBM (MAX. 50MB)
+                        MP4, WEBM • max 50MB
                       </p>
                     </>
                   )}
                 </div>
                 <input
+                  ref={videoInputRef}
                   type="file"
                   className="hidden"
                   accept="video/mp4,video/webm"
@@ -509,7 +511,7 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
                 />
               </label>
               {errors.video_file && (
-                <p className="text-red-500 text-xs mt-1">
+                <p className="text-red-500 text-xs mt-1.5">
                   {errors.video_file.message}
                 </p>
               )}

@@ -193,7 +193,7 @@ const PropertyListItem: React.FC<PropertyListItemProps> = ({ property }) => {
             </span>
             <div className="flex items-center gap-1">
               <Link
-                to={`/properties/${property.id}`}
+                to={`/admin/properties/${property.id}`}
                 className="p-1.5 text-gray-400 hover:text-gold transition-colors"
                 title="View property"
               >

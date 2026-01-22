@@ -9,9 +9,13 @@ import PropertyDetailPage from './pages/PropertyDetailPage';
 import AddPropertyPage from './pages/AddPropertyPage';
 import EditPropertyPage from './pages/EditPropertyPage';
 import LoginPage from './pages/LoginPage';
-import DashboardPage from './pages/DashboardPage';
-import UserPropertiesPage from './pages/UserPropertiesPage';
 import NotFound from './pages/NotFound';
+
+// Admin pages
+import AdminDashboardPage from './pages/admin/AdminDashboardPage';
+import AdminPropertiesPage from './pages/admin/AdminPropertiesPage';
+import AdminPropertyDetailPage from './pages/admin/AdminPropertyDetailPage';
+import UsersPage from './pages/admin/UsersPage';
 
 const queryClient = new QueryClient();
 
@@ -22,17 +26,23 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
+          {/* Public routes */}
           <Route path="/" element={<Index />} />
           <Route path="/properties" element={<PropertiesPage />} />
-          <Route path="/admin/properties" element={<UserPropertiesPage />} />
-          <Route path="/admin/properties/new" element={<AddPropertyPage />} />
-          <Route
-            path="/admin/properties/:id/edit"
-            element={<EditPropertyPage />}
-          />
           <Route path="/properties/:id" element={<PropertyDetailPage />} />
+
+          {/* Auth */}
           <Route path="/admin/login" element={<LoginPage />} />
-          <Route path="/admin/dashboard" element={<DashboardPage />} />
+
+          {/* Admin routes (protected) */}
+          <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
+          <Route path="/admin/properties" element={<AdminPropertiesPage />} />
+          <Route path="/admin/properties/new" element={<AddPropertyPage />} />
+          <Route path="/admin/properties/:id" element={<AdminPropertyDetailPage />} />
+          <Route path="/admin/properties/:id/edit" element={<EditPropertyPage />} />
+          <Route path="/admin/users" element={<UsersPage />} />
+
+          {/* Fallback */}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

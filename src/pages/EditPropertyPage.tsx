@@ -1,10 +1,8 @@
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useState, useEffect } from 'react';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-import BackToTop from '@/components/BackToTop';
-import { RequireAuth } from '@/components/RequireAuth';
+import { ArrowLeft, Loader2 } from 'lucide-react';
+import { DashboardLayout } from '@/components/layouts/DashboardLayout';
 import { AddPropertyForm } from '@/components/properties/AddPropertyForm';
 import { getPropertyById } from '@/api/properties';
 import { supabase } from '@/integrations/supabase/client';
@@ -34,15 +32,23 @@ const EditPropertyPage = () => {
 
   const property = query.data;
 
-  // handle loading / error
-  if (query.isLoading || authUserId === null) return null;
+  if (query.isLoading || authUserId === null) {
+    return (
+      <DashboardLayout title="Edit Property" description="Loading...">
+        <div className="flex items-center justify-center h-64">
+          <Loader2 className="animate-spin text-gold" size={48} />
+        </div>
+      </DashboardLayout>
+    );
+  }
+
   if (query.isError || !property) {
     toast({
       title: 'Not found',
       description: 'Property not found',
       variant: 'destructive',
     });
-    navigate('/properties');
+    navigate('/admin/properties');
     return null;
   }
 
@@ -58,26 +64,29 @@ const EditPropertyPage = () => {
   }
 
   return (
-    <RequireAuth>
-      <div className="min-h-screen flex flex-col">
-        <Header />
-        <main className="flex-1 pt-24 pb-16 container mx-auto px-6">
-          <h1 className="font-display text-3xl mb-8">Edit Property</h1>
-          <AddPropertyForm
-            mode="edit"
-            initialValues={{
-              ...property,
-              id: property.id,
-              featured_image_url: property.featured_image_url ?? undefined,
-              type: property.type as 'sale' | 'rent',
-              status: property.status as 'available' | 'sold' | 'rented',
-            }}
-          />
-        </main>
-        <Footer />
-        <BackToTop />
-      </div>
-    </RequireAuth>
+    <DashboardLayout title="Edit Property" description={property.title}>
+      {/* Breadcrumb */}
+      <nav className="mb-6">
+        <Link
+          to={`/admin/properties/${id}`}
+          className="inline-flex items-center gap-2 text-gray-400 hover:text-gold transition-colors"
+        >
+          <ArrowLeft size={16} />
+          Back to Property
+        </Link>
+      </nav>
+
+      <AddPropertyForm
+        mode="edit"
+        initialValues={{
+          ...property,
+          id: property.id,
+          featured_image_url: property.featured_image_url ?? undefined,
+          type: property.type as 'sale' | 'rent',
+          status: property.status as 'available' | 'sold' | 'rented',
+        }}
+      />
+    </DashboardLayout>
   );
 };
 

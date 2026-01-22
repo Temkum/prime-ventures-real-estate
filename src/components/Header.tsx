@@ -1,13 +1,15 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
+  const isLoginPage = location.pathname === '/admin/login';
 
   const navLinks = [
     { label: 'Services', href: '#services' },
-    { label: 'Properties', href: '/properties' },
+    { label: 'Properties', href: '#properties' },
     { label: 'About', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ];
@@ -27,48 +29,52 @@ const Header = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              link.href.startsWith('/') ? (
-                <Link
-                  key={link.label}
-                  to={link.href}
-                  className="font-body text-sm font-medium text-cream-muted hover:text-gold transition-colors duration-300"
-                >
-                  {link.label}
-                </Link>
-              ) : (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className="font-body text-sm font-medium text-cream-muted hover:text-gold transition-colors duration-300"
-                >
-                  {link.label}
-                </a>
-              )
-            ))}
-            <a
-              href="#contact"
-              className="font-body text-sm font-medium px-5 py-2.5 border border-gold text-gold hover:bg-gold hover:text-primary-foreground transition-all duration-300"
-            >
-              Get Started
-            </a>
-          </nav>
+          {!isLoginPage && (
+            <nav className="hidden md:flex items-center gap-8">
+              {navLinks.map((link) =>
+                link.href.startsWith('/') ? (
+                  <Link
+                    key={link.label}
+                    to={link.href}
+                    className="font-body text-sm font-medium text-cream-muted hover:text-gold transition-colors duration-300"
+                  >
+                    {link.label}
+                  </Link>
+                ) : (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    className="font-body text-sm font-medium text-cream-muted hover:text-gold transition-colors duration-300"
+                  >
+                    {link.label}
+                  </a>
+                ),
+              )}
+              <a
+                href="#contact"
+                className="font-body text-sm font-medium px-5 py-2.5 border border-gold text-gold hover:bg-gold hover:text-primary-foreground transition-all duration-300"
+              >
+                Get Started
+              </a>
+            </nav>
+          )}
 
           {/* Mobile Menu Button */}
-          <button
-            className="md:hidden text-foreground"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {!isLoginPage && (
+            <button
+              className="md:hidden text-foreground"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          )}
         </div>
 
         {/* Mobile Navigation */}
-        {isMenuOpen && (
+        {!isLoginPage && isMenuOpen && (
           <nav className="md:hidden pt-6 pb-4 border-t border-border mt-4">
             <div className="flex flex-col gap-4">
-              {navLinks.map((link) => (
+              {navLinks.map((link) =>
                 link.href.startsWith('/') ? (
                   <Link
                     key={link.label}
@@ -87,8 +93,8 @@ const Header = () => {
                   >
                     {link.label}
                   </a>
-                )
-              ))}
+                ),
+              )}
               <a
                 href="#contact"
                 className="font-body text-sm font-medium px-5 py-2.5 border border-gold text-gold hover:bg-gold hover:text-primary-foreground transition-all duration-300 text-center mt-2"

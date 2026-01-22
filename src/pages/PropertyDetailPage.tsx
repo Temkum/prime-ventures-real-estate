@@ -1,44 +1,46 @@
-import { Link, useParams, useNavigate } from "react-router-dom";
-import { 
-  ArrowLeft, 
-  Bed, 
-  Bath, 
-  Maximize2, 
-  MapPin, 
+import { Link, useParams, useNavigate } from 'react-router-dom';
+import {
+  ArrowLeft,
+  Bed,
+  Bath,
+  Maximize2,
+  MapPin,
   Calendar,
   Phone,
   Mail,
   Share2,
   Heart,
-  AlertCircle
-} from "lucide-react";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import BackToTop from "@/components/BackToTop";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/skeleton";
-import { useProperty } from "@/hooks/useProperties";
-import { useToast } from "@/hooks/use-toast";
+  AlertCircle,
+} from 'lucide-react';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import BackToTop from '@/components/BackToTop';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useProperty } from '@/hooks/useProperties';
+import { useToast } from '@/hooks/use-toast';
 
 const PropertyDetailPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const { data: property, isLoading, isError, error } = useProperty(id || "");
+  const { data: property, isLoading, isError, error } = useProperty(id || '');
 
   const formatPrice = (price: number, currency: string) => {
-    return new Intl.NumberFormat("fr-CM", {
-      style: "decimal",
-      maximumFractionDigits: 0,
-    }).format(price) + ` ${currency}`;
+    return (
+      new Intl.NumberFormat('fr-CM', {
+        style: 'decimal',
+        maximumFractionDigits: 0,
+      }).format(price) + ` ${currency}`
+    );
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-GB", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
+    return new Date(dateString).toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
     });
   };
 
@@ -51,14 +53,14 @@ const PropertyDetailPage = () => {
     } else {
       await navigator.clipboard.writeText(window.location.href);
       toast({
-        title: "Link copied",
-        description: "Property link has been copied to clipboard.",
+        title: 'Link copied',
+        description: 'Property link has been copied to clipboard.',
       });
     }
   };
 
   const handleContact = () => {
-    navigate("/#contact");
+    navigate('/#contact');
   };
 
   // Loading state
@@ -94,21 +96,27 @@ const PropertyDetailPage = () => {
         <Header />
         <main className="flex-1 pt-24 pb-16">
           <div className="container mx-auto px-6">
-            <Link 
-              to="/properties" 
+            <Link
+              to="/properties"
               className="inline-flex items-center gap-2 text-cream-muted hover:text-gold transition-colors text-sm mb-8"
             >
               <ArrowLeft size={16} />
               Back to Properties
             </Link>
-            
+
             <div className="flex flex-col items-center justify-center py-16 text-center">
               <AlertCircle size={64} className="text-destructive mb-6" />
-              <h1 className="font-display text-3xl font-medium mb-4">Property Not Found</h1>
+              <h1 className="font-display text-3xl font-medium mb-4">
+                Property Not Found
+              </h1>
               <p className="text-cream-muted max-w-md mb-8">
-                {error?.message || "The property you're looking for doesn't exist or has been removed."}
+                {error?.message ||
+                  "The property you're looking for doesn't exist or has been removed."}
               </p>
-              <Button asChild className="bg-gold text-primary-foreground hover:bg-gold/90">
+              <Button
+                asChild
+                className="bg-gold text-primary-foreground hover:bg-gold/90"
+              >
                 <Link to="/properties">Browse All Properties</Link>
               </Button>
             </div>
@@ -122,13 +130,13 @@ const PropertyDetailPage = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
-      
+
       <main className="flex-1 pt-24 pb-16">
         <div className="container mx-auto px-6">
           {/* Breadcrumb */}
           <div className="mb-6">
-            <Link 
-              to="/properties" 
+            <Link
+              to="/properties"
               className="inline-flex items-center gap-2 text-cream-muted hover:text-gold transition-colors text-sm"
             >
               <ArrowLeft size={16} />
@@ -146,17 +154,19 @@ const PropertyDetailPage = () => {
               />
             ) : (
               <div className="w-full h-full bg-muted flex items-center justify-center">
-                <span className="text-muted-foreground text-lg">No Image Available</span>
+                <span className="text-muted-foreground text-lg">
+                  No Image Available
+                </span>
               </div>
             )}
-            
+
             {/* Badges */}
             <div className="absolute top-4 left-4 flex gap-2">
               <Badge className="bg-gold text-primary-foreground uppercase text-sm tracking-wider px-3 py-1">
                 For {property.type}
               </Badge>
-              <Badge 
-                variant="secondary" 
+              <Badge
+                variant="secondary"
                 className="bg-secondary text-secondary-foreground uppercase text-sm tracking-wider px-3 py-1"
               >
                 {property.status}
@@ -210,7 +220,9 @@ const PropertyDetailPage = () => {
                       <Bed size={24} className="text-gold" />
                     </div>
                     <div>
-                      <p className="font-display text-xl font-medium">{property.bedrooms}</p>
+                      <p className="font-display text-xl font-medium">
+                        {property.bedrooms}
+                      </p>
                       <p className="text-cream-muted text-sm">Bedrooms</p>
                     </div>
                   </div>
@@ -221,7 +233,9 @@ const PropertyDetailPage = () => {
                       <Bath size={24} className="text-gold" />
                     </div>
                     <div>
-                      <p className="font-display text-xl font-medium">{property.bathrooms}</p>
+                      <p className="font-display text-xl font-medium">
+                        {property.bathrooms}
+                      </p>
                       <p className="text-cream-muted text-sm">Bathrooms</p>
                     </div>
                   </div>
@@ -232,7 +246,9 @@ const PropertyDetailPage = () => {
                       <Maximize2 size={24} className="text-gold" />
                     </div>
                     <div>
-                      <p className="font-display text-xl font-medium">{property.area_sqm}</p>
+                      <p className="font-display text-xl font-medium">
+                        {property.area_sqm}
+                      </p>
                       <p className="text-cream-muted text-sm">Square Meters</p>
                     </div>
                   </div>
@@ -242,7 +258,9 @@ const PropertyDetailPage = () => {
               {/* Description */}
               {property.description && (
                 <div>
-                  <h2 className="font-display text-2xl font-medium mb-4">Description</h2>
+                  <h2 className="font-display text-2xl font-medium mb-4">
+                    Description
+                  </h2>
                   <div className="text-cream-muted leading-relaxed whitespace-pre-wrap">
                     {property.description}
                   </div>
@@ -262,27 +280,29 @@ const PropertyDetailPage = () => {
                 {/* Price */}
                 <div>
                   <p className="text-cream-muted text-sm mb-1">
-                    {property.type === "sale" ? "Selling Price" : "Monthly Rent"}
+                    {property.type === 'sale'
+                      ? 'Selling Price'
+                      : 'Monthly Rent'}
                   </p>
                   <p className="font-display text-3xl text-gold font-medium">
                     {formatPrice(property.price, property.currency)}
                   </p>
-                  {property.type === "rent" && (
+                  {property.type === 'rent' && (
                     <p className="text-cream-muted text-sm">per month</p>
                   )}
                 </div>
 
                 {/* Contact Buttons */}
                 <div className="space-y-3">
-                  <Button 
+                  <Button
                     onClick={handleContact}
                     className="w-full bg-gold text-primary-foreground hover:bg-gold/90"
                   >
                     <Phone size={18} className="mr-2" />
                     Contact Agent
                   </Button>
-                  <Button 
-                    variant="outline" 
+                  <Button
+                    variant="outline"
                     className="w-full border-gold text-gold hover:bg-gold hover:text-primary-foreground"
                     asChild
                   >

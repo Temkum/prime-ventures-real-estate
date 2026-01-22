@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 const Footer = () => {
   return (
     <footer className="py-12 md:py-16 bg-charcoal border-t border-border">
@@ -48,6 +50,12 @@ const Footer = () => {
               >
                 Contact
               </a>
+              <Link
+                to="/admin/dashboard"
+                className="font-body text-sm text-cream-muted hover:text-gold transition-colors"
+              >
+                Dashboard
+              </Link>
             </nav>
           </div>
 

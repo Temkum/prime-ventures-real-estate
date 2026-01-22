@@ -1,29 +1,29 @@
-import { ArrowRight } from "lucide-react";
-import propertyVilla from "@/assets/property-villa.jpg";
-import propertyApartments from "@/assets/property-apartments.jpg";
-import propertyCommercial from "@/assets/property-commercial.jpg";
+import { ArrowRight } from 'lucide-react';
+import propertyVilla from '@/assets/property-villa.jpg';
+import propertyApartments from '@/assets/property-apartments.jpg';
+import propertyCommercial from '@/assets/property-commercial.jpg';
 
 const properties = [
   {
     image: propertyVilla,
-    category: "Residential",
-    title: "Luxury Villa Collection",
-    location: "Limbe, Southwest Region",
-    price: "From 150,000,000 FCFA",
+    category: 'Residential',
+    title: 'Luxury Villa Collection',
+    location: 'Limbe, Southwest Region',
+    price: 'From 150,000,000 FCFA',
   },
   {
     image: propertyApartments,
-    category: "Apartments",
-    title: "Modern Living Complex",
-    location: "Buea, Southwest Region",
-    price: "From 85,000,000 FCFA",
+    category: 'Apartments',
+    title: 'Modern Living Complex',
+    location: 'Buea, Southwest Region',
+    price: 'From 85,000,000 FCFA',
   },
   {
     image: propertyCommercial,
-    category: "Commercial",
-    title: "Premium Office Tower",
-    location: "Molyko, Buea",
-    price: "From 350,000,000 FCFA",
+    category: 'Commercial',
+    title: 'Premium Office Tower',
+    location: 'Molyko, Buea',
+    price: 'From 350,000,000 FCFA',
   },
 ];
 
@@ -34,7 +34,9 @@ const Properties = () => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
           <div className="max-w-xl">
-            <p className="font-body text-sm text-gold tracking-widest uppercase mb-4">Portfolio</p>
+            <p className="font-body text-sm text-gold tracking-widest uppercase mb-4">
+              Portfolio
+            </p>
             <h2 className="font-display text-3xl md:text-5xl font-medium">
               Featured Properties
             </h2>
@@ -44,17 +46,17 @@ const Properties = () => {
             className="font-body text-sm font-medium text-gold hover:text-gold-light transition-colors flex items-center gap-2 group"
           >
             View All Properties
-            <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+            <ArrowRight
+              size={16}
+              className="group-hover:translate-x-1 transition-transform"
+            />
           </a>
         </div>
 
         {/* Properties Grid */}
         <div className="grid md:grid-cols-3 gap-6 md:gap-8">
           {properties.map((property, index) => (
-            <article
-              key={property.title}
-              className="group cursor-pointer"
-            >
+            <article key={property.title} className="group cursor-pointer">
               {/* Image */}
               <div className="relative overflow-hidden aspect-[4/3] mb-6">
                 <img

@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { propertySchema, PropertyFormValues } from '@/schemas/property';
 import { uploadImage } from '@/utils/uploadImage';
@@ -8,6 +8,8 @@ import { createProperty, updateProperty } from '@/api/properties';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
+import ReactQuill from 'react-quill-new';
+import 'react-quill-new/dist/quill.snow.css';
 
 interface AddPropertyFormProps {
   mode: 'create' | 'edit';
@@ -37,6 +39,7 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors, isSubmitting },
     setValue,
   } = useForm<PropertyFormValues>({
@@ -58,6 +61,15 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
       longitude: initialValues?.longitude ?? undefined,
     },
   });
+
+  const quillModules = {
+    toolbar: [
+      [{ header: [1, 2, false] }],
+      ['bold', 'italic', 'underline', 'strike'],
+      [{ list: 'ordered' }, { list: 'bullet' }],
+      ['clean'],
+    ],
+  };
 
   const onSubmit = async (values: PropertyFormValues) => {
     console.log('Form submitted with values:', values);
@@ -231,12 +243,32 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
               <label className="block mb-2 text-sm font-medium">
                 Description
               </label>
-              <textarea
-                className="w-full px-4 py-3 bg-charcoal-light border border-border rounded-lg text-foreground focus:ring-2 focus:ring-gold outline-none transition-all resize-none"
-                rows={4}
-                placeholder="Describe the unique features of your property..."
-                {...register('description')}
-              />
+              <div className="rounded-lg border border-border bg-charcoal-light overflow-hidden focus-within:ring-2 focus-within:ring-gold transition-all">
+                <Controller
+                  name="description"
+                  control={control}
+                  render={({ field: { onChange, value } }) => (
+                    <ReactQuill
+                      theme="snow"
+                      value={value ?? ''}
+                      onChange={(content) => {
+                        // Clean empty editor
+                        onChange(content === '<p><br></p>' ? '' : content);
+                      }}
+                      placeholder="Describe the unique features of your property..."
+                      className="bg-charcoal-light border border-border rounded-lg 
+                   focus-within:ring-2 focus-within:ring-gold focus-within:border-transparent
+                   [&_.ql-container]:min-h-[160px] [&_.ql-editor]:text-foreground
+                   [&_.ql-toolbar]:bg-charcoal [&_.ql-toolbar]:border-border"
+                    />
+                  )}
+                />
+              </div>
+              {errors.description && (
+                <p className="text-red-500 text-xs mt-1">
+                  {errors.description.message}
+                </p>
+              )}
             </div>
           </div>
 

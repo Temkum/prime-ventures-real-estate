@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import DOMPurify from 'dompurify';
 import {
   ArrowLeft,
   Edit,
@@ -35,7 +36,11 @@ const AdminPropertyDetailPage = () => {
   const queryClient = useQueryClient();
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const { data: property, isLoading, isError } = useQuery({
+  const {
+    data: property,
+    isLoading,
+    isError,
+  } = useQuery({
     queryKey: ['property', id],
     queryFn: () => getPropertyById(id!),
     enabled: !!id,
@@ -45,7 +50,10 @@ const AdminPropertyDetailPage = () => {
     mutationFn: () => deleteProperty(id!),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['my-properties'] });
-      toast({ title: 'Property deleted', description: 'The property has been removed.' });
+      toast({
+        title: 'Property deleted',
+        description: 'The property has been removed.',
+      });
       navigate('/admin/properties');
     },
     onError: (error: Error) => {
@@ -82,9 +90,14 @@ const AdminPropertyDetailPage = () => {
 
   if (isError || !property) {
     return (
-      <DashboardLayout title="Property Details" description="Property not found">
+      <DashboardLayout
+        title="Property Details"
+        description="Property not found"
+      >
         <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-6 text-center">
-          <p className="text-red-400 mb-4">Property not found or you don't have access.</p>
+          <p className="text-red-400 mb-4">
+            Property not found or you don't have access.
+          </p>
           <Link
             to="/admin/properties"
             className="inline-flex items-center gap-2 text-gold hover:underline"
@@ -132,8 +145,8 @@ const AdminPropertyDetailPage = () => {
                   property.status === 'available'
                     ? 'bg-green-500/20 text-green-400 border border-green-500/30'
                     : property.status === 'sold'
-                    ? 'bg-red-500/20 text-red-400 border border-red-500/30'
-                    : 'bg-blue-500/20 text-blue-400 border border-blue-500/30'
+                      ? 'bg-red-500/20 text-red-400 border border-red-500/30'
+                      : 'bg-blue-500/20 text-blue-400 border border-blue-500/30'
                 }`}
               >
                 {property.status}
@@ -144,9 +157,12 @@ const AdminPropertyDetailPage = () => {
           {/* Property Details */}
           <div className="bg-charcoal-light border border-border rounded-xl p-6">
             <h2 className="text-xl font-bold mb-4">Description</h2>
-            <p className="text-gray-400 leading-relaxed">
-              {property.description || 'No description provided.'}
-            </p>
+            <div
+              className="text-gray-400 leading-relaxed"
+              dangerouslySetInnerHTML={{
+                __html: DOMPurify.sanitize(property.description || ''),
+              }}
+            />
           </div>
 
           {/* Property Specs */}
@@ -211,7 +227,9 @@ const AdminPropertyDetailPage = () => {
               Location
             </h3>
             <p className="text-gray-400">
-              {property.address && <span className="block">{property.address}</span>}
+              {property.address && (
+                <span className="block">{property.address}</span>
+              )}
               {property.city}, {property.country}
             </p>
           </div>
@@ -225,11 +243,15 @@ const AdminPropertyDetailPage = () => {
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
                 <span className="text-gray-500">Created</span>
-                <span>{new Date(property.created_at).toLocaleDateString()}</span>
+                <span>
+                  {new Date(property.created_at).toLocaleDateString()}
+                </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-500">Updated</span>
-                <span>{new Date(property.updated_at).toLocaleDateString()}</span>
+                <span>
+                  {new Date(property.updated_at).toLocaleDateString()}
+                </span>
               </div>
             </div>
           </div>
@@ -263,7 +285,9 @@ const AdminPropertyDetailPage = () => {
                   <AlertDialogTitle>Delete Property?</AlertDialogTitle>
                   <AlertDialogDescription className="text-gray-400">
                     This action cannot be undone. This will permanently delete{' '}
-                    <strong className="text-foreground">{property.title}</strong>{' '}
+                    <strong className="text-foreground">
+                      {property.title}
+                    </strong>{' '}
                     from your listings.
                   </AlertDialogDescription>
                 </AlertDialogHeader>

@@ -1,5 +1,6 @@
 import { useState } from 'react'; // Added useState for media toggling
 import { Link, useParams, useNavigate } from 'react-router-dom';
+import DOMPurify from 'dompurify';
 import {
   ArrowLeft,
   Bed,
@@ -296,9 +297,12 @@ const PropertyDetailPage = () => {
                   <h2 className="font-display text-2xl font-medium mb-4">
                     Description
                   </h2>
-                  <div className="text-cream-muted leading-relaxed whitespace-pre-wrap">
-                    {property.description}
-                  </div>
+                  <div
+                    className="text-cream-muted leading-relaxed"
+                    dangerouslySetInnerHTML={{
+                      __html: DOMPurify.sanitize(property.description || ''),
+                    }}
+                  />
                 </div>
               )}
 

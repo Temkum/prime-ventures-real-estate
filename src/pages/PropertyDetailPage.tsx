@@ -1,3 +1,4 @@
+import { useState } from 'react'; // Added useState for media toggling
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -11,6 +12,8 @@ import {
   Share2,
   Heart,
   AlertCircle,
+  Play, // Added for video icon
+  Image as ImageIcon, // Renamed to avoid conflict
 } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -26,6 +29,9 @@ const PropertyDetailPage = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const { data: property, isLoading, isError, error } = useProperty(id || '');
+
+  // State to track which media is being viewed
+  const [activeMedia, setActiveMedia] = useState<'image' | 'video'>('image');
 
   const formatPrice = (price: number, currency: string) => {
     return (
@@ -63,7 +69,6 @@ const PropertyDetailPage = () => {
     navigate('/#contact');
   };
 
-  // Loading state
   if (isLoading) {
     return (
       <div className="min-h-screen flex flex-col">
@@ -89,7 +94,6 @@ const PropertyDetailPage = () => {
     );
   }
 
-  // Error state
   if (isError || !property) {
     return (
       <div className="min-h-screen flex flex-col">
@@ -133,7 +137,6 @@ const PropertyDetailPage = () => {
 
       <main className="flex-1 pt-24 pb-16">
         <div className="container mx-auto px-6">
-          {/* Breadcrumb */}
           <div className="mb-6">
             <Link
               to="/properties"
@@ -144,19 +147,54 @@ const PropertyDetailPage = () => {
             </Link>
           </div>
 
-          {/* Hero Image */}
-          <div className="relative aspect-[16/9] max-w-5xl mb-8 rounded-lg overflow-hidden">
-            {property.featured_image_url ? (
-              <img
-                src={property.featured_image_url}
-                alt={property.title}
-                className="w-full h-full object-cover"
-              />
+          {/* --- UPDATED MEDIA GALLERY --- */}
+          <div className="relative aspect-[16/9] max-w-5xl mb-8 rounded-lg overflow-hidden bg-black shadow-2xl">
+            {activeMedia === 'image' ? (
+              property.featured_image_url ? (
+                <img
+                  src={property.featured_image_url}
+                  alt={property.title}
+                  className="w-full h-full object-cover transition-opacity duration-500"
+                />
+              ) : (
+                <div className="w-full h-full bg-muted flex items-center justify-center">
+                  <span className="text-muted-foreground text-lg">
+                    No Image Available
+                  </span>
+                </div>
+              )
             ) : (
-              <div className="w-full h-full bg-muted flex items-center justify-center">
-                <span className="text-muted-foreground text-lg">
-                  No Image Available
-                </span>
+              <div className="w-full h-full flex items-center justify-center">
+                <video
+                  src={property.video_url}
+                  controls
+                  className="w-full h-full object-contain"
+                  autoPlay
+                />
+              </div>
+            )}
+
+            {/* Media Toggles (Only show if both exist) */}
+            {property.featured_image_url && property.video_url && (
+              <div className="absolute bottom-4 right-4 flex gap-2 bg-black/40 backdrop-blur-md p-1.5 rounded-full border border-white/10">
+                <Button
+                  size="sm"
+                  variant={activeMedia === 'image' ? 'default' : 'ghost'}
+                  className={`rounded-full gap-2 transition-all ${activeMedia === 'image' ? 'bg-gold text-primary-foreground' : 'text-white hover:bg-white/10'}`}
+                  onClick={() => setActiveMedia('image')}
+                >
+                  <ImageIcon size={16} />
+                  Photos
+                </Button>
+                <Button
+                  size="sm"
+                  variant={activeMedia === 'video' ? 'default' : 'ghost'}
+                  className={`rounded-full gap-2 transition-all ${activeMedia === 'video' ? 'bg-gold text-primary-foreground' : 'text-white hover:bg-white/10'}`}
+                  onClick={() => setActiveMedia('video')}
+                >
+                  <Play size={16} fill="currentColor" />
+                  Video
+                </Button>
               </div>
             )}
 
@@ -192,12 +230,11 @@ const PropertyDetailPage = () => {
               </Button>
             </div>
           </div>
+          {/* --- END MEDIA GALLERY --- */}
 
           {/* Content Grid */}
           <div className="grid lg:grid-cols-3 gap-8 max-w-5xl">
-            {/* Main Content */}
             <div className="lg:col-span-2 space-y-8">
-              {/* Title & Location */}
               <div>
                 <h1 className="font-display text-3xl md:text-4xl font-medium mb-3">
                   {property.title}
@@ -212,7 +249,6 @@ const PropertyDetailPage = () => {
                 )}
               </div>
 
-              {/* Features */}
               <div className="flex flex-wrap gap-6 py-6 border-y border-border">
                 {property.bedrooms !== null && (
                   <div className="flex items-center gap-3">
@@ -255,7 +291,6 @@ const PropertyDetailPage = () => {
                 )}
               </div>
 
-              {/* Description */}
               {property.description && (
                 <div>
                   <h2 className="font-display text-2xl font-medium mb-4">
@@ -267,17 +302,14 @@ const PropertyDetailPage = () => {
                 </div>
               )}
 
-              {/* Listed Date */}
               <div className="flex items-center gap-2 text-cream-muted text-sm">
                 <Calendar size={16} />
                 Listed on {formatDate(property.created_at)}
               </div>
             </div>
 
-            {/* Sidebar - Contact Card */}
             <div className="lg:col-span-1">
               <div className="sticky top-28 bg-card border border-border rounded-lg p-6 space-y-6">
-                {/* Price */}
                 <div>
                   <p className="text-cream-muted text-sm mb-1">
                     {property.type === 'sale'
@@ -292,7 +324,6 @@ const PropertyDetailPage = () => {
                   )}
                 </div>
 
-                {/* Contact Buttons */}
                 <div className="space-y-3">
                   <Button
                     onClick={handleContact}
@@ -313,7 +344,6 @@ const PropertyDetailPage = () => {
                   </Button>
                 </div>
 
-                {/* Property ID */}
                 <p className="text-cream-muted text-xs text-center">
                   Property ID: {property.id.slice(0, 8).toUpperCase()}
                 </p>

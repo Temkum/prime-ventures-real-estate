@@ -18,8 +18,8 @@ const Hero = () => {
       <div className="relative z-10 container mx-auto px-6 pt-24">
         <div className="max-w-4xl">
           <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-medium leading-tight mb-6 opacity-0 animate-text-reveal">
-            Your Gateway to{' '}
-            <span className="text-gold">Real Estate Success</span> in Africa
+            Your Gateway to <span className="s">Real Estate Success</span> in
+            Africa
           </h1>
 
           <p className="font-body text-lg md:text-xl text-cream-muted max-w-2xl mb-10 opacity-0 animate-text-reveal animation-delay-200">

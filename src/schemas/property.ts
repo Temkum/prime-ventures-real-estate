@@ -35,9 +35,9 @@ export const propertySchema = z.object({
     .refine(
       (file) =>
         ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(
-          file.type,
+          file.type
         ),
-      'Allowed: JPG, PNG, WEBP',
+      'Allowed: JPG, PNG, WEBP'
     )
     .optional()
     .nullable(),
@@ -47,7 +47,7 @@ export const propertySchema = z.object({
     .refine((file) => file.size <= 50 * 1024 * 1024, 'Video must be ≤ 50MB')
     .refine(
       (file) => ['video/mp4', 'video/webm'].includes(file.type),
-      'Allowed: MP4, WEBM',
+      'Allowed: MP4, WEBM'
     )
     .optional()
     .nullable(),

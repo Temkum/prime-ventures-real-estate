@@ -40,7 +40,7 @@ export interface PropertyFilters {
 
 async function fetchProperties(filters: PropertyFilters): Promise<Property[]> {
   let query = supabase
-    .from('properties')
+    .from('pv_properties')
     .select('*')
     .eq('display_property', true)
     .eq('status', 'available');
@@ -96,7 +96,7 @@ async function fetchProperties(filters: PropertyFilters): Promise<Property[]> {
 
 async function fetchPropertyById(id: string): Promise<Property | null> {
   const { data, error } = await supabase
-    .from('properties')
+    .from('pv_properties')
     .select('*')
     .eq('id', id)
     .eq('display_property', true)

@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import propertyVilla from '@/assets/property-villa.jpg';
 import propertyApartments from '@/assets/property-apartments.jpg';
 import propertyCommercial from '@/assets/property-commercial.jpg';
+import { Link } from 'react-router-dom';
 
 const properties = [
   {
@@ -41,8 +42,8 @@ const Properties = () => {
               Featured Properties
             </h2>
           </div>
-          <a
-            href="/properties"
+          <Link
+            to="/properties"
             className="font-body text-sm font-medium text-gold hover:text-gold-light transition-colors flex items-center gap-2 group"
           >
             View All Properties
@@ -50,7 +51,7 @@ const Properties = () => {
               size={16}
               className="group-hover:translate-x-1 transition-transform"
             />
-          </a>
+          </Link>
         </div>
 
         {/* Properties Grid */}

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 
 const Footer = () => {
   return (
@@ -7,7 +7,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-10 md:gap-8 mb-12">
           {/* Brand */}
           <div className="md:col-span-2">
-            <a href="#" className="inline-block mb-4">
+            <NavLink to="/" className="inline-block mb-4">
               <span className="font-display text-xl font-semibold tracking-wide text-foreground">
                 PRIME<span className="text-gold">VENTURES</span>
               </span>
@@ -15,7 +15,7 @@ const Footer = () => {
                 {' '}
                 HOLDINGS LTD
               </span>
-            </a>
+            </NavLink>
             <p className="font-body text-cream-muted text-sm max-w-sm leading-relaxed">
               Your trusted gateway to real estate success in Africa. We buy,
               sell, build, and help you invest wisely.
@@ -26,30 +26,30 @@ const Footer = () => {
           <div>
             <h4 className="font-display text-lg mb-4">Quick Links</h4>
             <nav className="flex flex-col gap-3">
-              <a
-                href="#services"
+              <Link
+                to="#services"
                 className="font-body text-sm text-cream-muted hover:text-gold transition-colors"
               >
                 Our Services
-              </a>
-              <a
-                href="#properties"
+              </Link>
+              <NavLink
+                to="/properties"
                 className="font-body text-sm text-cream-muted hover:text-gold transition-colors"
               >
                 Properties
-              </a>
-              <a
-                href="#about"
+              </NavLink>
+              <NavLink
+                to="/about"
                 className="font-body text-sm text-cream-muted hover:text-gold transition-colors"
               >
                 About Us
-              </a>
-              <a
-                href="#contact"
+              </NavLink>
+              <NavLink
+                to="/contact"
                 className="font-body text-sm text-cream-muted hover:text-gold transition-colors"
               >
                 Contact
-              </a>
+              </NavLink>
               <Link
                 to="/admin/dashboard"
                 className="font-body text-sm text-cream-muted hover:text-gold transition-colors"
@@ -63,24 +63,24 @@ const Footer = () => {
           <div>
             <h4 className="font-display text-lg mb-4">Legal</h4>
             <nav className="flex flex-col gap-3">
-              <a
-                href="#"
+              <NavLink
+                to="/privacy"
                 className="font-body text-sm text-cream-muted hover:text-gold transition-colors"
               >
                 Privacy Policy
-              </a>
-              <a
-                href="#"
+              </NavLink>
+              <NavLink
+                to="/terms"
                 className="font-body text-sm text-cream-muted hover:text-gold transition-colors"
               >
                 Terms of Service
-              </a>
-              <a
-                href="#"
+              </NavLink>
+              <NavLink
+                to="/cookie"
                 className="font-body text-sm text-cream-muted hover:text-gold transition-colors"
               >
                 Cookie Policy
-              </a>
+              </NavLink>
             </nav>
           </div>
         </div>
@@ -92,30 +92,30 @@ const Footer = () => {
             reserved.
           </p>
           <div className="flex gap-6">
-            <a
-              href="#"
+            <NavLink
+              to="/"
               className="font-body text-sm text-cream-muted hover:text-gold transition-colors"
             >
               LinkedIn
-            </a>
-            <a
-              href="#"
+            </NavLink>
+            <NavLink
+              to="#"
               className="font-body text-sm text-cream-muted hover:text-gold transition-colors"
             >
               Twitter
-            </a>
-            <a
-              href="#"
+            </NavLink>
+            <NavLink
+              to="#"
               className="font-body text-sm text-cream-muted hover:text-gold transition-colors"
             >
               Instagram
-            </a>
-            <a
-              href="#"
+            </NavLink>
+            <NavLink
+              to="#"
               className="font-body text-sm text-cream-muted hover:text-gold transition-colors"
             >
               TikTok
-            </a>
+            </NavLink>
           </div>
         </div>
       </div>

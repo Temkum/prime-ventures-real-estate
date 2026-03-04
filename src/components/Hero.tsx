@@ -1,5 +1,6 @@
 import { ArrowDown } from 'lucide-react';
 import heroCityscape from '@/assets/hero-cityscape.jpg';
+import { Link } from 'react-router-dom';
 
 const Hero = () => {
   return (
@@ -29,18 +30,18 @@ const Hero = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 opacity-0 animate-slide-up animation-delay-400">
-            <a
-              href="#services"
+            <Link
+              to="#services"
               className="font-body text-sm font-medium px-8 py-4 bg-gold text-primary-foreground hover:bg-gold-light transition-all duration-300 text-center"
             >
               Explore Our Services
-            </a>
-            <a
-              href="#contact"
+            </Link>
+            <Link
+              to="#contact"
               className="font-body text-sm font-medium px-8 py-4 border border-foreground text-foreground hover:bg-foreground hover:text-background transition-all duration-300 text-center"
             >
               Contact Us
-            </a>
+            </Link>
           </div>
         </div>
       </div>

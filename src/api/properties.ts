@@ -5,13 +5,13 @@ import type {
   TablesUpdate,
 } from '@/integrations/supabase/types';
 
-export type Property = Tables<'properties'>;
-export type NewProperty = TablesInsert<'properties'>;
-export type UpdateProperty = TablesUpdate<'properties'>;
+export type Property = Tables<'pv_properties'>;
+export type NewProperty = TablesInsert<'pv_properties'>;
+export type UpdateProperty = TablesUpdate<'pv_properties'>;
 
 export async function getPropertyById(id: string): Promise<Property | null> {
   const { data, error } = await supabase
-    .from('properties')
+    .from('pv_properties')
     .select('*')
     .eq('id', id)
     .single();
@@ -21,7 +21,7 @@ export async function getPropertyById(id: string): Promise<Property | null> {
 
 export async function createProperty(payload: NewProperty): Promise<Property> {
   const { data, error } = await supabase
-    .from('properties')
+    .from('pv_properties')
     .insert(payload)
     .select('*')
     .single();
@@ -34,7 +34,7 @@ export async function updateProperty(
   payload: UpdateProperty,
 ): Promise<Property> {
   const { data, error } = await supabase
-    .from('properties')
+    .from('pv_properties')
     .update(payload)
     .eq('id', id)
     .select('*')
@@ -53,7 +53,7 @@ export async function fetchUserProperties(): Promise<Property[]> {
   }
 
   const { data, error } = await supabase
-    .from('properties')
+    .from('pv_properties')
     .select('*')
     .eq('user_id', user.id)
     .order('created_at', { ascending: false });
@@ -63,7 +63,7 @@ export async function fetchUserProperties(): Promise<Property[]> {
 }
 
 export async function deleteProperty(id: string): Promise<void> {
-  const { error } = await supabase.from('properties').delete().eq('id', id);
+  const { error } = await supabase.from('pv_properties').delete().eq('id', id);
 
   if (error) throw error;
 }

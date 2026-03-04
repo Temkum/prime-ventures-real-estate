@@ -38,8 +38,14 @@ const App = () => (
           <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
           <Route path="/admin/properties" element={<AdminPropertiesPage />} />
           <Route path="/admin/properties/new" element={<AddPropertyPage />} />
-          <Route path="/admin/properties/:id" element={<AdminPropertyDetailPage />} />
-          <Route path="/admin/properties/:id/edit" element={<EditPropertyPage />} />
+          <Route
+            path="/admin/properties/:id"
+            element={<AdminPropertyDetailPage />}
+          />
+          <Route
+            path="/admin/properties/:id/edit"
+            element={<EditPropertyPage />}
+          />
           <Route path="/admin/users" element={<UsersPage />} />
 
           {/* Fallback */}

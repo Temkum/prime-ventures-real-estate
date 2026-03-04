@@ -1,57 +1,48 @@
-import { ArrowDown } from 'lucide-react';
+import { motion } from 'framer-motion';
 import heroCityscape from '@/assets/hero-cityscape.jpg';
 import { Link } from 'react-router-dom';
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image */}
-      <div className="absolute inset-0">
+    <section className="relative h-screen w-full overflow-hidden bg-charcoal">
+      {/* Background with subtle zoom animation */}
+      <div className="absolute inset-0 overflow-hidden">
         <img
           src={heroCityscape}
-          alt="African cityscape at sunset"
-          className="w-full h-full object-cover"
+          alt="Luxury Estate"
+          className="h-full w-full object-cover opacity-60 animate-subtle-zoom"
         />
-        <div className="absolute inset-0 bg-charcoal/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/20 via-transparent to-charcoal" />
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 container mx-auto px-6 pt-24">
-        <div className="max-w-4xl">
-          <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-medium leading-tight mb-6 opacity-0 animate-text-reveal">
-            Your Gateway to <span className="s">Real Estate Success</span> in
-            Africa
+      <div className="relative z-10 container mx-auto px-6 h-full flex flex-col justify-center">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="max-w-4xl"
+        >
+          <span className="text-gold uppercase tracking-[0.4em] text-xs mb-4 block">
+            Premium Real Estate Africa
+          </span>
+          <h1 className="font-display text-5xl md:text-6xl text-white leading-[1.1] mb-8">
+            Your Gateway to Real Estate
+            <br /> <span className="italic font-light">Success in Africa</span>
           </h1>
 
-          <p className="font-body text-lg md:text-xl text-cream-muted max-w-2xl mb-10 opacity-0 animate-text-reveal animation-delay-200">
-            We buy, sell, build, and help you invest wisely in Africa's most
-            promising real estate opportunities. Partner with the trusted name
-            in property investment.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 opacity-0 animate-slide-up animation-delay-400">
+          <div className="flex items-center gap-8">
             <Link
-              to="#services"
-              className="font-body text-sm font-medium px-8 py-4 bg-gold text-primary-foreground hover:bg-gold-light transition-all duration-300 text-center"
+              to="/properties"
+              className="bg-gold text-black px-10 py-5 rounded-full font-body text-xs uppercase tracking-widest hover:bg-white transition-all duration-500"
             >
-              Explore Our Services
+              View Collection
             </Link>
-            <Link
-              to="#contact"
-              className="font-body text-sm font-medium px-8 py-4 border border-foreground text-foreground hover:bg-foreground hover:text-background transition-all duration-300 text-center"
-            >
-              Contact Us
-            </Link>
+            <div className="hidden md:block h-[1px] w-24 bg-white/20" />
+            <span className="hidden md:block text-white/50 text-xs uppercase tracking-widest">
+              Scroll to explore
+            </span>
           </div>
-        </div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 animate-fade-in animation-delay-500">
-        <span className="font-body text-xs text-cream-muted tracking-widest uppercase">
-          Scroll Down
-        </span>
-        <ArrowDown size={20} className="text-cream-muted animate-bounce" />
+        </motion.div>
       </div>
     </section>
   );

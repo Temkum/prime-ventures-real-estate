@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { Button } from './ui/button';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -8,104 +9,81 @@ const Header = () => {
   const isLoginPage = location.pathname === '/admin/login';
 
   const navLinks = [
-    { label: 'Services', href: '#services' },
-    { label: 'Properties', href: '#properties' },
-    { label: 'About', href: '#about' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Services', href: '/services' },
+    { label: 'Properties', href: '/properties' },
+    { label: 'About', href: '/about' },
+    { label: 'Contact', href: '/contact' },
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-      <div className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
-            <span className="font-display text-xl md:text-2xl font-semibold tracking-wide text-foreground">
-              PRIME<span className="text-gold">VENTURES</span>
-            </span>
-            <span className="text-xs text-cream-muted mt-2 holdings">
-              HOLDINGS LTD
-            </span>
-          </Link>
+    <header className="fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 z-50 w-[94%] sm:w-[95%] max-w-7xl">
+      <nav className="bg-black/40 backdrop-blur-md border border-white/10 px-5 sm:px-8 py-3.5 sm:py-4 rounded-full flex items-center justify-between shadow-2xl">
+        {/* Logo */}
+        <Link
+          to="/"
+          className="font-serif text-xl sm:text-2xl tracking-tight text-white whitespace-nowrap"
+        >
+          PRIME<span className="text-gold italic font-light">VENTURES</span>
+        </Link>
 
-          {/* Desktop Navigation */}
-          {!isLoginPage && (
-            <nav className="hidden md:flex items-center gap-8">
-              {navLinks.map((link) =>
-                link.href.startsWith('/') ? (
-                  <Link
-                    key={link.label}
-                    to={link.href}
-                    className="font-body text-sm font-medium text-cream-muted hover:text-gold transition-colors duration-300"
-                  >
-                    {link.label}
-                  </Link>
-                ) : (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    className="font-body text-sm font-medium text-cream-muted hover:text-gold transition-colors duration-300"
-                  >
-                    {link.label}
-                  </a>
-                ),
-              )}
-              <a
-                href="#contact"
-                className="font-body text-sm font-medium px-5 py-2.5 border border-gold text-gold hover:bg-gold hover:text-primary-foreground transition-all duration-300"
+        {/* Desktop nav + Inquire button */}
+        <div className="hidden md:flex items-center gap-10">
+          <div className="flex gap-8 lg:gap-10">
+            {navLinks.map((link) => (
+              <Link
+                key={link.label}
+                to={link.href}
+                className="text-xs uppercase tracking-[0.18em] text-white/75 hover:text-gold transition-colors duration-200"
               >
-                Get Started
-              </a>
-            </nav>
-          )}
+                {link.label}
+              </Link>
+            ))}
+          </div>
 
-          {/* Mobile Menu Button */}
-          {!isLoginPage && (
-            <button
-              className="md:hidden text-foreground"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-            >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          )}
+          <Button
+            size="sm"
+            className="bg-gold hover:bg-amber-500 text-black rounded-full px-5 sm:px-6 text-xs uppercase tracking-wider font-semibold"
+          >
+            Inquire
+          </Button>
         </div>
 
-        {/* Mobile Navigation */}
-        {!isLoginPage && isMenuOpen && (
-          <nav className="md:hidden pt-6 pb-4 border-t border-border mt-4">
-            <div className="flex flex-col gap-4">
-              {navLinks.map((link) =>
-                link.href.startsWith('/') ? (
-                  <Link
-                    key={link.label}
-                    to={link.href}
-                    className="font-body text-base text-cream-muted hover:text-gold transition-colors"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
-                ) : (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    className="font-body text-base text-cream-muted hover:text-gold transition-colors"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {link.label}
-                  </a>
-                ),
-              )}
-              <a
-                href="#contact"
-                className="font-body text-sm font-medium px-5 py-2.5 border border-gold text-gold hover:bg-gold hover:text-primary-foreground transition-all duration-300 text-center mt-2"
+        {/* Mobile menu button */}
+        <button
+          className="md:hidden text-white p-1 -mr-1"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-label="Toggle menu"
+        >
+          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </nav>
+
+      {/* Mobile menu dropdown */}
+      {isMenuOpen && (
+        <div className="md:hidden mt-3 px-5">
+          <div className="bg-black/70 backdrop-blur-lg border border-white/10 rounded-2xl py-5 px-6 shadow-xl">
+            <div className="flex flex-col gap-5">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.label}
+                  to={link.href}
+                  className="text-sm uppercase tracking-wider text-white/80 hover:text-gold transition-colors py-1.5"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              ))}
+
+              <Button
+                className="bg-gold hover:bg-amber-500 text-black rounded-full py-5.5 mt-2 text-sm uppercase tracking-wider font-semibold"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Get Started
-              </a>
+                Inquire
+              </Button>
             </div>
-          </nav>
-        )}
-      </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 };

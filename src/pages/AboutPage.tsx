@@ -60,7 +60,7 @@ const AboutPage = () => {
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-light leading-tight tracking-tight text-white mb-8">
               Building Africa's
               <br />
-              <span className="italic text-[#C5A059]">Real Estate Future</span>
+              <span className="italic">Real Estate Future</span>
             </h1>
             <p className="text-lg md:text-xl text-white/60 leading-relaxed max-w-3xl mx-auto">
               With over 15 years of experience, we've established ourselves as

@@ -67,7 +67,7 @@ const ContactPage = () => {
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-light leading-tight tracking-tight text-white mb-8">
               Let's Discuss Your
               <br />
-              <span className="italic text-[#C5A059]">Portfolio Goals</span>
+              <span className="italic">Portfolio Goals</span>
             </h1>
             <p className="text-lg md:text-xl text-white/60 leading-relaxed max-w-3xl mx-auto">
               Ready to invest in Africa's real estate market? Our team provides
@@ -94,9 +94,9 @@ const ContactPage = () => {
                   Visit Our Office
                 </h2>
                 <p className="text-white/60 text-lg leading-relaxed mb-12">
-                  Located in the heart of Buea, our office serves as both a
-                  consultation space and a showcase for our current development
-                  projects.
+                  Located in the heart of Buea, beside Tim Bookshop, our office
+                  serves as both a consultation space and a showcase for our
+                  current development projects.
                 </p>
 
                 <div className="space-y-8">
@@ -220,7 +220,7 @@ const ContactPage = () => {
                         onChange={(e) =>
                           setFormData({ ...formData, service: e.target.value })
                         }
-                        className="w-full bg-transparent border-b border-white/10 py-4 font-sans text-sm focus:outline-none focus:border-[#C5A059] transition-colors peer placeholder-transparent appearance-none"
+                        className="w-full bg-black/5 border-b border-white/10 py-4 font-sans text-sm text-white focus:outline-none focus:border-[#C5A059] transition-colors peer placeholder-transparent appearance-none"
                         id="service"
                       >
                         <option value="" disabled>

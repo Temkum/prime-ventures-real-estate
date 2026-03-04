@@ -91,7 +91,7 @@ const ServicesPage = () => {
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-light leading-tight tracking-tight text-white mb-8">
               End-to-End Real Estate
               <br />
-              <span className="italic text-[#C5A059]">Mastery</span>
+              <span className="italic">Mastery</span>
             </h1>
             <p className="text-lg md:text-xl text-white/60 leading-relaxed max-w-3xl mx-auto">
               From acquisition to development, we provide comprehensive real
@@ -177,7 +177,7 @@ const ServicesPage = () => {
             <h2 className="text-3xl md:text-5xl font-light text-white mb-6">
               Ready to Start Your
               <br />
-              <span className="italic text-[#C5A059]">Real Estate Journey</span>
+              <span className="italic">Real Estate Journey</span>
             </h2>
             <p className="text-white/60 text-lg mb-10">
               Let's discuss how we can help you achieve your real estate goals.

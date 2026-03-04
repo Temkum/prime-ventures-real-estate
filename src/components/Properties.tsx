@@ -67,11 +67,13 @@ const Properties = () => {
             >
               {/* Image */}
               <div className="relative overflow-hidden aspect-[4/3] mb-8">
-                <img
-                  src={property.image}
-                  alt={property.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                />
+                <Link to={``}>
+                  <img
+                    src={property.image}
+                    alt={property.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  />
+                </Link>
                 {/* Subtle gradient instead of overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500" />
 

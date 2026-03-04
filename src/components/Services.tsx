@@ -36,7 +36,7 @@ const Services = () => {
           <p className="text-gold text-xs md:text-sm font-medium tracking-[0.25em] uppercase mb-5">
             Our Expertise
           </p>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light leading-tight tracking-tight">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-light leading-tight tracking-tight">
             End-to-End Real Estate Mastery
           </h2>
           <p className="mt-6 text-lg md:text-xl text-neutral-400 leading-relaxed">
@@ -56,7 +56,7 @@ const Services = () => {
               <div className="absolute left-0 top-1.5 -translate-x-1/2">
                 <service.icon
                   className="w-9 h-9 md:w-10 md:h-10 text-gold/70 group-hover:text-gold transition-colors duration-400"
-                  strokeWidth={1.25}
+                  strokeWidth={1}
                 />
               </div>
 

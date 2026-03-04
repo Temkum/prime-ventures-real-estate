@@ -27,7 +27,7 @@ const Contact = () => {
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              className="font-sans text-[10px] text-[#C5A059] tracking-[0.4em] uppercase mb-8"
+              className="font-sans text-[15px] text-[#C5A059] tracking-[0.4em] uppercase mb-8"
             >
               Contact
             </motion.p>

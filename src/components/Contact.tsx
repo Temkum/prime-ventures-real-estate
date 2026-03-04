@@ -1,5 +1,6 @@
 import { MapPin, Phone, Mail } from 'lucide-react';
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -11,152 +12,136 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
     console.log('Form submitted:', formData);
-    alert("Thank you for your inquiry. We'll be in touch shortly!");
+    alert('Inquiry received. A representative will contact you shortly.');
     setFormData({ name: '', email: '', phone: '', message: '' });
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32 bg-background">
+    <section id="contact" className="py-24 md:py-40 bg-[#0A0A0A] text-white">
       <div className="container mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
-          {/* Contact Info */}
-          <div>
-            <p className="font-body text-sm text-gold tracking-widest uppercase mb-4">
-              Get In Touch
-            </p>
-            <h2 className="font-display text-3xl md:text-5xl font-medium mb-8">
-              Let's Discuss Your Real Estate Goals
+        <div className="grid lg:grid-cols-12 gap-16 lg:gap-24">
+          {/* Information Column */}
+          <div className="lg:col-span-5">
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              className="font-sans text-[10px] text-[#C5A059] tracking-[0.4em] uppercase mb-8"
+            >
+              Contact
+            </motion.p>
+            <h2 className="font-serif text-4xl md:text-6xl leading-tight mb-10">
+              Let's Discuss Your <br />
+              <span className="italic">Portfolio Goals</span>
             </h2>
-            <p className="font-body text-cream-muted mb-12 leading-relaxed">
-              Ready to invest in Africa's real estate market? Our team is here
-              to provide personalized guidance and help you make informed
-              decisions.
+            <p className="font-sans text-white/40 mb-16 leading-relaxed max-w-sm">
+              Ready to invest in Africa's real estate market? Our team provides
+              personalized guidance for exclusive acquisitions.
             </p>
 
-            <div className="space-y-8">
-              <div className="flex items-start gap-4">
-                <MapPin className="w-6 h-6 text-gold shrink-0 mt-1" />
-                <div>
-                  <p className="font-display text-lg mb-1">Office Location</p>
-                  <p className="font-body text-cream-muted">
-                    Beside Tim Bookshop, Great Soppo, Buea
-                    <br />
-                    Southwest Region, Cameroon
-                  </p>
+            <div className="space-y-12">
+              {[
+                { icon: MapPin, label: 'Studio', val: 'Great Soppo, Buea, CM' },
+                { icon: Phone, label: 'Direct', val: '+237 6XX XXX XXX' },
+                {
+                  icon: Mail,
+                  label: 'Inquiries',
+                  val: 'info@primeventuresholdingsltd.com',
+                },
+              ].map((item, i) => (
+                <div key={i} className="flex items-center gap-6 group">
+                  <div className="p-3 bg-white/5 border border-white/10 group-hover:border-[#C5A059]/50 transition-colors">
+                    <item.icon
+                      className="w-5 h-5 text-[#C5A059]"
+                      strokeWidth={1}
+                    />
+                  </div>
+                  <div>
+                    <p className="text-[10px] uppercase tracking-widest text-white/30 mb-1">
+                      {item.label}
+                    </p>
+                    <p className="font-serif text-lg">{item.val}</p>
+                  </div>
                 </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <Phone className="w-6 h-6 text-gold shrink-0 mt-1" />
-                <div>
-                  <p className="font-display text-lg mb-1">Phone</p>
-                  <p className="font-body text-cream-muted">+237 6XX XXX XXX</p>
-                  <p className="font-body text-cream-muted">+237 6XX XXX XXX</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <Mail className="w-6 h-6 text-gold shrink-0 mt-1" />
-                <div>
-                  <p className="font-display text-lg mb-1">Email</p>
-                  <p className="font-body text-cream-muted">
-                    info@primeventuresholdingsltd.com
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 
-          {/* Contact Form */}
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <label
-                htmlFor="name"
-                className="block font-body text-sm text-cream-muted mb-2"
-              >
-                Full Name
-              </label>
-              <input
-                type="text"
-                id="name"
-                required
-                value={formData.name}
-                onChange={(e) =>
-                  setFormData({ ...formData, name: e.target.value })
-                }
-                className="w-full px-4 py-3 bg-charcoal-light border border-border text-foreground font-body focus:border-gold focus:outline-none transition-colors"
-                placeholder="John Doe"
-              />
-            </div>
+          {/* Inquiry Form Column */}
+          <div className="lg:col-span-7 bg-white/[0.02] p-8 md:p-16 border border-white/5 rounded-lg">
+            <form onSubmit={handleSubmit} className="space-y-10">
+              <div className="grid md:grid-cols-2 gap-10">
+                <div className="relative">
+                  <input
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={(e) =>
+                      setFormData({ ...formData, name: e.target.value })
+                    }
+                    className="w-full bg-transparent border-b border-white/10 py-3 font-sans text-sm focus:outline-none focus:border-[#C5A059] transition-colors peer placeholder-transparent"
+                    placeholder="Name"
+                    id="name"
+                  />
+                  <label
+                    htmlFor="name"
+                    className="absolute left-0 -top-3.5 text-white/30 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#C5A059]"
+                  >
+                    Full Name
+                  </label>
+                </div>
 
-            <div>
-              <label
-                htmlFor="email"
-                className="block font-body text-sm text-cream-muted mb-2"
-              >
-                Email Address
-              </label>
-              <input
-                type="email"
-                id="email"
-                required
-                value={formData.email}
-                onChange={(e) =>
-                  setFormData({ ...formData, email: e.target.value })
-                }
-                className="w-full px-4 py-3 bg-charcoal-light border border-border text-foreground font-body focus:border-gold focus:outline-none transition-colors"
-                placeholder="john@example.com"
-              />
-            </div>
+                <div className="relative">
+                  <input
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={(e) =>
+                      setFormData({ ...formData, email: e.target.value })
+                    }
+                    className="w-full bg-transparent border-b border-white/10 py-3 font-sans text-sm focus:outline-none focus:border-[#C5A059] transition-colors peer placeholder-transparent"
+                    placeholder="Email"
+                    id="email"
+                  />
+                  <label
+                    htmlFor="email"
+                    className="absolute left-0 -top-3.5 text-white/30 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#C5A059]"
+                  >
+                    Email Address
+                  </label>
+                </div>
+              </div>
 
-            <div>
-              <label
-                htmlFor="phone"
-                className="block font-body text-sm text-cream-muted mb-2"
-              >
-                Phone Number
-              </label>
-              <input
-                type="tel"
-                id="phone"
-                value={formData.phone}
-                onChange={(e) =>
-                  setFormData({ ...formData, phone: e.target.value })
-                }
-                className="w-full px-4 py-3 bg-charcoal-light border border-border text-foreground font-body focus:border-gold focus:outline-none transition-colors"
-                placeholder="+237 6XX XXX XXX"
-              />
-            </div>
+              <div className="relative">
+                <textarea
+                  required
+                  rows={4}
+                  value={formData.message}
+                  onChange={(e) =>
+                    setFormData({ ...formData, message: e.target.value })
+                  }
+                  className="w-full bg-transparent border-b border-white/10 py-3 font-sans text-sm focus:outline-none focus:border-[#C5A059] transition-colors peer placeholder-transparent resize-none"
+                  placeholder="Message"
+                  id="message"
+                />
+                <label
+                  htmlFor="message"
+                  className="absolute left-0 -top-3.5 text-white/30 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#C5A059]"
+                >
+                  Your Message
+                </label>
+              </div>
 
-            <div>
-              <label
-                htmlFor="message"
-                className="block font-body text-sm text-cream-muted mb-2"
+              <motion.button
+                whileTap={{ scale: 0.98 }}
+                type="submit"
+                className="w-full py-5 bg-[#C5A059] text-black font-bold text-[10px] uppercase tracking-[0.2em] hover:bg-white transition-all duration-500"
               >
-                Your Message
-              </label>
-              <textarea
-                id="message"
-                required
-                rows={5}
-                value={formData.message}
-                onChange={(e) =>
-                  setFormData({ ...formData, message: e.target.value })
-                }
-                className="w-full px-4 py-3 bg-charcoal-light border border-border text-foreground font-body focus:border-gold focus:outline-none transition-colors resize-none"
-                placeholder="Tell us about your real estate goals..."
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="w-full font-body text-sm font-medium px-8 py-4 bg-gold text-primary-foreground hover:bg-gold-light transition-all duration-300"
-            >
-              Send Inquiry
-            </button>
-          </form>
+                Submit Inquiry
+              </motion.button>
+            </form>
+          </div>
         </div>
       </div>
     </section>

@@ -30,56 +30,65 @@ const properties = [
 
 const Properties = () => {
   return (
-    <section id="properties" className="py-24 md:py-32 bg-background">
-      <div className="container mx-auto px-6">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
-          <div className="max-w-xl">
-            <p className="font-body text-sm text-gold tracking-widest uppercase mb-4">
+    <section
+      id="properties"
+      className="py-28 md:py-40 bg-neutral-950 text-white"
+    >
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-20 md:mb-28">
+          <div className="max-w-2xl">
+            <p className="text-gold text-xs md:text-sm font-medium tracking-[0.25em] uppercase mb-5">
               Portfolio
             </p>
-            <h2 className="font-display text-3xl md:text-5xl font-medium">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-light leading-tight tracking-tight">
               Featured Properties
             </h2>
           </div>
+
           <Link
             to="/properties"
-            className="font-body text-sm font-medium text-gold hover:text-gold-light transition-colors flex items-center gap-2 group"
+            className="group flex items-center gap-3 text-gold text-sm md:text-base font-medium tracking-wide hover:text-gold/80 transition-colors"
           >
             View All Properties
             <ArrowRight
-              size={16}
-              className="group-hover:translate-x-1 transition-transform"
+              size={18}
+              className="group-hover:translate-x-1.5 transition-transform duration-300"
             />
           </Link>
         </div>
 
-        {/* Properties Grid */}
-        <div className="grid md:grid-cols-3 gap-6 md:gap-8">
-          {properties.map((property, index) => (
-            <article key={property.title} className="group cursor-pointer">
+        {/* Grid */}
+        <div className="grid md:grid-cols-3 gap-10 lg:gap-14">
+          {properties.map((property) => (
+            <article
+              key={property.title}
+              className="group relative flex flex-col"
+            >
               {/* Image */}
-              <div className="relative overflow-hidden aspect-[4/3] mb-6">
+              <div className="relative overflow-hidden aspect-[4/3] mb-8">
                 <img
                   src={property.image}
                   alt={property.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />
-                <div className="absolute inset-0 bg-charcoal/20 group-hover:bg-charcoal/0 transition-colors duration-500" />
-                <span className="absolute top-4 left-4 font-body text-xs tracking-widest uppercase bg-gold text-primary-foreground px-3 py-1.5">
+                {/* Subtle gradient instead of overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500" />
+
+                <span className="absolute top-5 left-5 text-xs font-medium tracking-wider uppercase bg-gold/90 text-black px-3.5 py-1.5 rounded-sm">
                   {property.category}
                 </span>
               </div>
 
               {/* Content */}
-              <div>
-                <h3 className="font-display text-xl md:text-2xl font-medium mb-2 group-hover:text-gold transition-colors">
+              <div className="flex flex-col flex-grow">
+                <h3 className="text-2xl md:text-3xl font-light mb-3 group-hover:text-gold transition-colors duration-300">
                   {property.title}
                 </h3>
-                <p className="font-body text-cream-muted text-sm mb-3">
+                <p className="text-neutral-400 text-base mb-2">
                   {property.location}
                 </p>
-                <p className="font-display text-lg text-gold">
+                <p className="text-gold text-xl font-light mt-auto">
                   {property.price}
                 </p>
               </div>

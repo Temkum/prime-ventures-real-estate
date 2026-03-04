@@ -35,31 +35,28 @@ const PropertiesPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-neutral-950 text-white">
       <Header />
 
-      <main className="flex-1 pt-24 pb-16">
-        <div className="container mx-auto px-6">
+      <main className="flex-1 pt-28 md:pt-40 pb-20 md:pb-32">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
           {/* Breadcrumb */}
-          <div className="mb-6">
+          <div className="mb-8">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-cream-muted hover:text-gold transition-colors text-sm"
+              className="inline-flex items-center gap-2.5 text-neutral-400 hover:text-gold transition-colors text-sm md:text-base tracking-wide"
             >
-              <ArrowLeft size={16} />
+              <ArrowLeft size={18} strokeWidth={1.5} />
               Back to Home
             </Link>
           </div>
 
           {/* Page Header */}
-          <div className="mb-8 md:mb-12">
-            <div className="flex items-center gap-3 mb-4">
-              <Building2 size={32} className="text-gold" />
-              <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-medium">
-                Property Listings
-              </h1>
-            </div>
-            <p className="text-cream-muted max-w-2xl text-lg">
+          <div className="mb-16 md:mb-24">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-light leading-tight tracking-tight mb-6">
+              Property Listings
+            </h2>
+            <p className="text-lg md:text-xl text-neutral-400 max-w-3xl leading-relaxed">
               Discover your perfect property in Cameroon. Browse our curated
               selection of homes, apartments, and commercial spaces available
               for sale or rent.
@@ -67,7 +64,7 @@ const PropertiesPage = () => {
           </div>
 
           {/* Filters */}
-          <div className="mb-8">
+          <div className="mb-12 md:mb-16">
             <PropertyFilters
               filters={filters}
               onFiltersChange={handleFiltersChange}
@@ -77,12 +74,12 @@ const PropertiesPage = () => {
 
           {/* Results Count */}
           {!isLoading && properties && (
-            <p className="text-cream-muted mb-6">
+            <p className="text-neutral-400 mb-10 text-base md:text-lg">
               Showing{' '}
-              <span className="text-foreground font-medium">
+              <span className="text-white font-medium">
                 {properties.length}
-              </span>
-              {properties.length === 1 ? ' property' : ' properties'}
+              </span>{' '}
+              {properties.length === 1 ? 'property' : 'properties'}
             </p>
           )}
 

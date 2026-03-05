@@ -73,7 +73,7 @@ const services = [
 
 const ServicesPage = () => {
   return (
-    <div className="min-h-screen bg-[#0A0A0A]">
+    <div className="min-h-screen bg-white">
       <Header />
 
       {/* Hero Section */}
@@ -85,15 +85,15 @@ const ServicesPage = () => {
             transition={{ duration: 0.8 }}
             className="text-center"
           >
-            <p className="text-[#C5A059] text-xs md:text-sm font-medium tracking-[0.25em] uppercase mb-6">
+            <p className="text-gold uppercase tracking-[0.25em] text-sm font-medium mb-6">
               Our Services
             </p>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-light leading-tight tracking-tight text-white mb-8">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-light leading-tight tracking-tight text-gray-900 mb-8">
               End-to-End Real Estate
               <br />
               <span className="italic">Mastery</span>
             </h1>
-            <p className="text-lg md:text-xl text-white/60 leading-relaxed max-w-3xl mx-auto">
+            <p className="text-gray-600 text-lg md:text-xl leading-relaxed max-w-3xl mx-auto">
               From acquisition to development, we provide comprehensive real
               estate solutions tailored for discerning clients across Cameroon
               and Africa's most dynamic markets.
@@ -115,34 +115,34 @@ const ServicesPage = () => {
                 transition={{ delay: index * 0.1, duration: 0.6 }}
                 className="group"
               >
-                <div className="bg-white/[0.02] border border-white/5 rounded-lg p-8 md:p-10 hover:border-[#C5A059]/30 transition-all duration-500 hover:bg-white/[0.04]">
+                <div className="bg-gray-50 border border-gray-200 rounded-lg p-8 md:p-10 hover:border-gold/50 transition-all duration-500 hover:bg-white hover:shadow-lg">
                   <div className="flex items-center gap-4 mb-6">
-                    <div className="p-3 bg-[#C5A059]/10 border border-[#C5A059]/20 rounded-lg group-hover:bg-[#C5A059]/20 transition-colors">
+                    <div className="p-3 bg-gold/10 border border-gold/20 rounded-lg group-hover:bg-gold/20 transition-colors">
                       <service.icon
-                        className="w-6 h-6 text-[#C5A059]"
+                        className="w-6 h-6 text-gold"
                         strokeWidth={1.5}
                       />
                     </div>
-                    <h3 className="text-2xl md:text-3xl font-light text-white group-hover:text-[#C5A059] transition-colors">
+                    <h3 className="text-2xl md:text-3xl font-light text-gray-900 group-hover:text-gold transition-colors">
                       {service.title}
                     </h3>
                   </div>
 
-                  <p className="text-white/60 leading-relaxed text-base md:text-lg mb-8">
+                  <p className="text-gray-600 leading-relaxed text-base md:text-lg mb-8">
                     {service.description}
                   </p>
 
                   <div className="mb-8">
-                    <h4 className="text-white/80 font-medium mb-4">
+                    <h4 className="text-gray-800 font-medium mb-4">
                       Key Services:
                     </h4>
                     <ul className="space-y-2">
                       {service.features.map((feature, i) => (
                         <li
                           key={i}
-                          className="flex items-center gap-3 text-white/50 text-sm"
+                          className="flex items-center gap-3 text-gray-600 text-sm"
                         >
-                          <div className="w-1.5 h-1.5 bg-[#C5A059] rounded-full flex-shrink-0" />
+                          <div className="w-1.5 h-1.5 bg-gold rounded-full flex-shrink-0" />
                           {feature}
                         </li>
                       ))}
@@ -152,7 +152,7 @@ const ServicesPage = () => {
                   <Link to={service.href}>
                     <Button
                       variant="outline"
-                      className="group/btn border-[#C5A059]/30 text-[#C5A059] hover:bg-[#C5A059] hover:text-black hover:border-[#C5A059] transition-all duration-300"
+                      className="group/btn border-gold/30 text-gold hover:bg-gold hover:text-white hover:border-gold transition-all duration-300 shadow-sm"
                     >
                       {service.cta}
                       <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
@@ -166,7 +166,7 @@ const ServicesPage = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-6">
+      <section className="py-20 px-6 bg-gray-50">
         <div className="container mx-auto max-w-4xl text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -174,16 +174,16 @@ const ServicesPage = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-3xl md:text-5xl font-light text-white mb-6">
+            <h2 className="text-3xl md:text-5xl font-light text-gray-900 mb-6">
               Ready to Start Your
               <br />
               <span className="italic">Real Estate Journey</span>
             </h2>
-            <p className="text-white/60 text-lg mb-10">
+            <p className="text-gray-600 text-lg mb-10">
               Let's discuss how we can help you achieve your real estate goals.
             </p>
             <Link to="/contact">
-              <Button className="bg-[#C5A059] hover:bg-[#C5A059]/90 text-black px-8 py-4 text-lg font-medium rounded-lg">
+              <Button className="bg-gold hover:bg-amber-500 text-white px-8 py-4 text-lg font-medium rounded-lg shadow-lg hover:shadow-xl">
                 Get In Touch
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>

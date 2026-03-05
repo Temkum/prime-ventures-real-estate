@@ -1,9 +1,9 @@
-import { Link } from "react-router-dom";
-import { Bed, Bath, Maximize2, MapPin } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/skeleton";
-import type { Property } from "@/hooks/useProperties";
+import { Link } from 'react-router-dom';
+import { Bed, Bath, Maximize2, MapPin } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
+import type { Property } from '@/hooks/useProperties';
 
 interface PropertyCardProps {
   property: Property;
@@ -11,15 +11,17 @@ interface PropertyCardProps {
 
 export function PropertyCard({ property }: PropertyCardProps) {
   const formatPrice = (price: number, currency: string) => {
-    return new Intl.NumberFormat("fr-CM", {
-      style: "decimal",
-      maximumFractionDigits: 0,
-    }).format(price) + ` ${currency}`;
+    return (
+      new Intl.NumberFormat('fr-CM', {
+        style: 'decimal',
+        maximumFractionDigits: 0,
+      }).format(price) + ` ${currency}`
+    );
   };
 
   return (
     <Link to={`/properties/${property.id}`}>
-      <Card className="group overflow-hidden border-border bg-card hover:shadow-elevated transition-all duration-300 cursor-pointer">
+      <Card className="group overflow-hidden border-border bg-card hover:shadow-elevated transition-all duration-300 cursor-pointer w-80">
         {/* Image */}
         <div className="relative aspect-[4/3] overflow-hidden">
           {property.featured_image_url ? (
@@ -34,11 +36,11 @@ export function PropertyCard({ property }: PropertyCardProps) {
             </div>
           )}
           <div className="absolute inset-0 bg-charcoal/20 group-hover:bg-charcoal/0 transition-colors duration-500" />
-          
+
           {/* Badges */}
           <div className="absolute top-3 left-3 flex gap-2">
-            <Badge 
-              variant="default" 
+            <Badge
+              variant="default"
               className="bg-gold text-primary-foreground uppercase text-xs tracking-wider"
             >
               For {property.type}
@@ -51,12 +53,13 @@ export function PropertyCard({ property }: PropertyCardProps) {
           <h3 className="font-display text-lg font-medium mb-2 group-hover:text-gold transition-colors line-clamp-1">
             {property.title}
           </h3>
-          
+
           {(property.city || property.address) && (
             <p className="font-body text-cream-muted text-sm mb-3 flex items-center gap-1.5">
               <MapPin size={14} className="text-gold shrink-0" />
               <span className="line-clamp-1">
-                {property.address ? `${property.address}, ` : ""}{property.city || property.country}
+                {property.address ? `${property.address}, ` : ''}
+                {property.city || property.country}
               </span>
             </p>
           )}
@@ -66,13 +69,14 @@ export function PropertyCard({ property }: PropertyCardProps) {
             {property.bedrooms !== null && (
               <span className="flex items-center gap-1.5">
                 <Bed size={16} />
-                {property.bedrooms} {property.bedrooms === 1 ? "Bed" : "Beds"}
+                {property.bedrooms} {property.bedrooms === 1 ? 'Bed' : 'Beds'}
               </span>
             )}
             {property.bathrooms !== null && (
               <span className="flex items-center gap-1.5">
                 <Bath size={16} />
-                {property.bathrooms} {property.bathrooms === 1 ? "Bath" : "Baths"}
+                {property.bathrooms}{' '}
+                {property.bathrooms === 1 ? 'Bath' : 'Baths'}
               </span>
             )}
             {property.area_sqm !== null && (
@@ -86,7 +90,9 @@ export function PropertyCard({ property }: PropertyCardProps) {
           {/* Price */}
           <p className="font-display text-xl text-gold font-medium">
             {formatPrice(property.price, property.currency)}
-            {property.type === "rent" && <span className="text-sm text-cream-muted">/month</span>}
+            {property.type === 'rent' && (
+              <span className="text-sm text-cream-muted">/month</span>
+            )}
           </p>
         </CardContent>
       </Card>

@@ -22,7 +22,7 @@ const About = () => {
             >
               About Us
             </motion.p>
-            <h2 className="font-serif text-4xl md:text-6xl text-gray-900 leading-tight mb-10">
+            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 leading-tight mb-10">
               Building Africa's <br />
               <span className="italic">Real Estate Future</span>
             </h2>
@@ -60,7 +60,7 @@ const About = () => {
                 transition={{ delay: index * 0.1 }}
                 className="bg-white p-8 md:p-12 hover:bg-gray-50 transition-colors duration-500"
               >
-                <p className="font-serif text-3xl md:text-4xl text-gold mb-3">
+                <p className="font-serif text-3xl md:text-3xl text-gold mb-3">
                   {stat.value}
                 </p>
                 <p className="font-sans text-sm uppercase tracking-widest text-gray-500">

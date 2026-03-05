@@ -47,7 +47,7 @@ const Properties = () => {
             >
               The Collection
             </motion.p>
-            <h2 className="font-serif text-4xl md:text-6xl lg:text-7xl font-light leading-tight tracking-tight text-[#1A1A1A]">
+            <h2 className="font-serif text-2xl md:text-3xl lg:text-5xl font-light leading-tight tracking-tight text-[#1A1A1A]">
               Featured <span className="italic font-light">Properties</span>
             </h2>
           </div>

@@ -31,7 +31,7 @@ const Contact = () => {
             >
               Contact
             </motion.p>
-            <h2 className="font-serif text-4xl md:text-6xl leading-tight mb-10">
+            <h2 className="font-serif text-3xl md:text-4xl leading-tight mb-10">
               Let's Discuss Your <br />
               <span className="italic font-light">Portfolio Goals</span>
             </h2>

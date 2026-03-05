@@ -36,8 +36,8 @@ const Services = () => {
           <p className="text-gold text-sm font-medium tracking-[0.25em] uppercase mb-5">
             Our Expertise
           </p>
-          <h2 className="text-4xl md:text-6xl font-light leading-tight tracking-tight mb-6">
-            End-to-End Real Estate Mastery
+          <h2 className="text-4xl md:text-4xl font-light leading-tight tracking-tight mb-6">
+            Real Estate Mastery
           </h2>
           <p className="text-lg md:text-xl text-gray-600 leading-relaxed">
             Acquisition, disposition, development and advisory curated for
@@ -60,11 +60,11 @@ const Services = () => {
                 />
               </div>
 
-              <h3 className="text-2xl md:text-3xl font-light text-gray-900 group-hover:text-gold transition-colors duration-400 mb-5">
+              <h3 className="text-2xl md:text-2xl font-light text-gray-900 group-hover:text-gold transition-colors duration-400 mb-5">
                 {service.title}
               </h3>
 
-              <p className="text-gray-600 leading-relaxed text-base md:text-lg">
+              <p className="text-gray-600 leading-relaxed text-base md:text-md">
                 {service.description}
               </p>
             </div>

@@ -57,10 +57,8 @@ const AboutPage = () => {
             <p className="text-gold uppercase tracking-[0.25em] text-sm font-medium mb-6">
               About Prime Ventures
             </p>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-light leading-tight tracking-tight text-gray-900 mb-8">
-              Building Africa's
-              <br />
-              <span className="italic">Real Estate Future</span>
+            <h1 className="text-2xl md:text-3xl lg:text-4xl font-light leading-tight tracking-tight text-gray-900 mb-8">
+              Building Africa's Real Estate Future
             </h1>
             <p className="text-gray-600 text-lg md:text-xl leading-relaxed max-w-3xl mx-auto">
               With over 15 years of experience, we've established ourselves as
@@ -83,7 +81,7 @@ const AboutPage = () => {
                 className="space-y-8"
               >
                 <div>
-                  <h2 className="text-3xl md:text-5xl font-light text-gray-900 leading-tight mb-6">
+                  <h2 className="text-3xl md:text-4xl font-light text-gray-900 leading-tight mb-6">
                     Our Story
                   </h2>
                   <div className="w-20 h-[1px] bg-gold/40 mb-8" />
@@ -156,7 +154,7 @@ const AboutPage = () => {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-5xl font-light text-gray-900 mb-6">
+            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mb-6">
               Our Values
             </h2>
             <p className="text-gray-600 text-lg max-w-2xl mx-auto">
@@ -204,7 +202,7 @@ const AboutPage = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-3xl md:text-5xl font-light text-gray-900 mb-8">
+            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mb-8">
               Our Mission
             </h2>
             <p className="text-gray-600 text-lg md:text-xl leading-relaxed mb-12 max-w-3xl mx-auto">

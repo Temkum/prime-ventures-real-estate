@@ -88,8 +88,8 @@ const ServicesPage = () => {
             <p className="text-gold uppercase tracking-[0.25em] text-sm font-medium mb-6">
               Our Services
             </p>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-light leading-tight tracking-tight text-gray-900 mb-8">
-              End-to-End Real Estate
+            <h1 className="text-2xl md:text-3xl lg:text-5xl font-light leading-tight tracking-tight text-gray-900 mb-8">
+              Real Estate
               <br />
               <span className="italic">Mastery</span>
             </h1>
@@ -123,12 +123,12 @@ const ServicesPage = () => {
                         strokeWidth={1.5}
                       />
                     </div>
-                    <h3 className="text-2xl md:text-3xl font-light text-gray-900 group-hover:text-gold transition-colors">
+                    <h3 className="text-2xl md:text-2xl font-light text-gray-900 group-hover:text-gold transition-colors">
                       {service.title}
                     </h3>
                   </div>
 
-                  <p className="text-gray-600 leading-relaxed text-base md:text-lg mb-8">
+                  <p className="text-gray-600 leading-relaxed text-base md:text-md mb-8">
                     {service.description}
                   </p>
 
@@ -174,7 +174,7 @@ const ServicesPage = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-3xl md:text-5xl font-light text-gray-900 mb-6">
+            <h2 className="text-2xl md:text-4xl font-light text-gray-900 mb-6">
               Ready to Start Your
               <br />
               <span className="italic">Real Estate Journey</span>
@@ -183,7 +183,7 @@ const ServicesPage = () => {
               Let's discuss how we can help you achieve your real estate goals.
             </p>
             <Link to="/contact">
-              <Button className="bg-gold hover:bg-amber-500 text-white px-8 py-4 text-lg font-medium rounded-lg shadow-lg hover:shadow-xl">
+              <Button className="bg-gold hover:bg-amber-500 text-white px-8 py-4 text-lmd font-medium rounded-lg shadow-lg hover:shadow-xl">
                 Get In Touch
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>

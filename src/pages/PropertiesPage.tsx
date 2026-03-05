@@ -69,7 +69,7 @@ const PropertiesPage = () => {
               >
                 Our Portfolio
               </motion.span>
-              <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-light leading-[1.1] tracking-tight text-[#1A1A1A]">
+              <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl font-light leading-[1.1] tracking-tight text-[#1A1A1A]">
                 Our <span className="italic font-light">Portfolio</span>
               </h1>
             </div>

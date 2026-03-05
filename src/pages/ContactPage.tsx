@@ -64,7 +64,7 @@ const ContactPage = () => {
             <p className="text-gold uppercase tracking-[0.25em] text-sm font-medium mb-6">
               Get In Touch
             </p>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-light leading-tight tracking-tight text-gray-900 mb-8">
+            <h1 className="text-2xl md:text-3xl lg:text-4xl font-light leading-tight tracking-tight text-gray-900 mb-8">
               Let's Discuss Your
               <br />
               <span className="italic">Portfolio Goals</span>
@@ -90,7 +90,7 @@ const ContactPage = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
               >
-                <h2 className="text-3xl md:text-4xl font-light text-gray-900 mb-8">
+                <h2 className="text-2xl md:text-3xl font-light text-gray-900 mb-8">
                   Visit Our Office
                 </h2>
                 <p className="text-gray-600 text-lg leading-relaxed mb-12">

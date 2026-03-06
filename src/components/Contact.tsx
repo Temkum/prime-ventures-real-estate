@@ -42,7 +42,11 @@ const Contact = () => {
 
             <div className="space-y-12">
               {[
-                { icon: MapPin, label: 'Studio', val: 'Great Soppo, Buea, CM' },
+                {
+                  icon: MapPin,
+                  label: 'Location',
+                  val: 'Great Soppo, Buea, CM',
+                },
                 { icon: Phone, label: 'Direct', val: '+237 6XX XXX XXX' },
                 {
                   icon: Mail,

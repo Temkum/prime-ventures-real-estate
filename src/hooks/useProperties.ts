@@ -42,8 +42,7 @@ async function fetchProperties(filters: PropertyFilters): Promise<Property[]> {
   let query = supabase
     .from('pv_properties')
     .select('*')
-    .eq('display_property', true)
-    .eq('status', 'available');
+    .eq('display_property', true);
 
   // Apply type filter
   if (filters.type && filters.type !== 'all') {

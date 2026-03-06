@@ -21,14 +21,16 @@ export function PropertyCard({ property }: PropertyCardProps) {
 
   return (
     <Link to={`/properties/${property.id}`}>
-      <Card className="group overflow-hidden border-border bg-card hover:shadow-elevated transition-all duration-300 cursor-pointer w-80">
+      <Card className="group overflow-hidden border-border bg-card hover:shadow-elevated transition-all duration-300 cursor-pointer h-full">
         {/* Image */}
         <div className="relative aspect-[4/3] overflow-hidden">
           {property.featured_image_url ? (
             <img
               src={property.featured_image_url}
               alt={property.title}
+              loading="lazy"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
             />
           ) : (
             <div className="w-full h-full bg-muted flex items-center justify-center">
@@ -102,7 +104,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
 
 export function PropertyCardSkeleton() {
   return (
-    <Card className="overflow-hidden border-border bg-card">
+    <Card className="overflow-hidden border-border bg-card h-full">
       <Skeleton className="aspect-[4/3] w-full" />
       <CardContent className="p-5 space-y-3">
         <Skeleton className="h-6 w-3/4" />

@@ -141,6 +141,7 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
         featured_image_url: imageUrl,
         video_url: videoUrl,
         user_id: user.id,
+        display_property: true,
       } as const;
 
       console.log('Sending payload to Supabase:', payload);
@@ -192,19 +193,19 @@ export function AddPropertyForm({ mode, initialValues }: AddPropertyFormProps) {
   };
 
   const handleClearImage = (e: React.MouseEvent) => {
-    e.preventDefault(); // Prevent triggering the parent label's file dialog [cite: 72]
+    e.preventDefault();
     e.stopPropagation();
     setValue('featured_image_file', null);
     setImagePreview(null);
-    if (imageInputRef.current) imageInputRef.current.value = ''; // [cite: 43]
+    if (imageInputRef.current) imageInputRef.current.value = '';
   };
 
   const handleClearVideo = (e: React.MouseEvent) => {
-    e.preventDefault(); // Prevent triggering the parent label's file dialog [cite: 91]
+    e.preventDefault();
     e.stopPropagation();
     setValue('video_file', null);
     setVideoPreview(null);
-    if (videoInputRef.current) videoInputRef.current.value = ''; // [cite: 44]
+    if (videoInputRef.current) videoInputRef.current.value = '';
   };
   return (
     <div className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 bg-charcoal border border-border rounded-xl shadow-2xl">

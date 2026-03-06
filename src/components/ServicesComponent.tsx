@@ -27,6 +27,7 @@ const ServicesComponent = () => {
               src="/assets/hero-fallback.jpg"
               className="w-full h-full object-cover"
               alt="Luxury Real Estate"
+              loading="lazy"
             />
           </video>
           {/* Architectural Gradient Overlay */}

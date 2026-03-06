@@ -42,12 +42,14 @@ const Header = () => {
             ))}
           </div>
 
-          <Button
-            size="sm"
-            className="bg-gold hover:bg-amber-500 text-black rounded-full px-5 sm:px-6 text-xs uppercase tracking-wider font-semibold shadow-sm"
-          >
-            Inquire
-          </Button>
+          <Link to={'/contact'}>
+            <Button
+              size="sm"
+              className="bg-gold hover:bg-amber-500 text-black rounded-full px-5 sm:px-6 text-xs uppercase tracking-wider font-semibold shadow-sm"
+            >
+              Inquire
+            </Button>
+          </Link>
         </div>
 
         {/* Mobile menu button */}
@@ -76,7 +78,7 @@ const Header = () => {
                 </Link>
               ))}
               <a
-                href={`https://wa.me/237692703359`}
+                href={`https://wa.me/23767496782`}
                 target="_blank"
                 rel="noreferrer"
               >

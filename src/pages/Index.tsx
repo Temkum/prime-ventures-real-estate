@@ -1,11 +1,11 @@
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
-import Services from '@/components/Services';
 import Properties from '@/components/Properties';
 import About from '@/components/About';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import BackToTop from '@/components/BackToTop';
+import CatalogSection from '@/components/CatalogSection';
 
 const Index = () => {
   return (
@@ -13,7 +13,7 @@ const Index = () => {
       <Header />
       <main>
         <Hero />
-        <Services />
+        <CatalogSection />
         <Properties />
         <About />
         <Contact />

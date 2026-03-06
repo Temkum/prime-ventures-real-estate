@@ -25,10 +25,16 @@ const Hero = () => {
           <span className="text-gold uppercase tracking-[0.4em] text-xs mb-4 block">
             Premium Real Estate Africa
           </span>
-          <h1 className="font-display text-5xl md:text-6xl text-white leading-[1.1] mb-8">
+          <h1 className="font-display text-5xl md:text-6xl text-white leading-[1.1] mb-6">
             Your Gateway to Real Estate
             <br /> <span className="italic font-light">Success in Africa</span>
           </h1>
+
+          <p className="text-white/80 text-lg md:text-xl leading-relaxed mb-8 max-w-2xl">
+            We buy, sell, build, and help you invest wisely in Africa's most
+            promising real estate opportunities. Partner with the trusted name
+            in property investment.
+          </p>
 
           <div className="flex items-center gap-8">
             <Link

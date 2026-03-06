@@ -1,73 +1,165 @@
-# Welcome to your Lovable project
+# Prime Ventures Real Estate
 
-## Project info
+A modern, responsive web application for Prime Ventures Holding, Africa's premier real estate investment and development company. We specialize in property acquisition, development, investment advisory, and comprehensive real estate services across the continent.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## 🌟 Overview
 
-## How can I edit this code?
+Prime Ventures Real Estate is a comprehensive platform that showcases our property portfolio, career opportunities, team expertise, and services. The application provides both public-facing features for clients and an admin dashboard for property management.
 
-There are several ways of editing your application.
+## Features
 
-**Use Lovable**
+### Public Features
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+- **Property Listings**: Browse and explore our extensive collection of properties for sale, rent, and investment
+- **Property Details**: Detailed property pages with images, specifications, and contact information
+- **Career Opportunities**: View current job openings and apply for positions
+- **Team Showcase**: Meet our experienced professionals and leadership team
+- **Services Overview**: Learn about our comprehensive real estate services
+- **About Us**: Company history, mission, and achievements
+- **Contact Information**: Multiple ways to get in touch with our team
 
-Changes made via Lovable will be committed automatically to this repo.
+### Admin Features
 
-**Use your preferred IDE**
+- **Dashboard**: Overview of properties, users, and system analytics
+- **Property Management**: Add, edit, and manage property listings
+- **User Management**: Administer user accounts and permissions
+- **Content Management**: Update website content and settings
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Tech Stack
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Frontend
 
-Follow these steps:
+- **React 18** - Modern React with hooks and functional components
+- **TypeScript** - Type-safe development
+- **Vite** - Fast build tool and development server
+- **Tailwind CSS** - Utility-first CSS framework
+- **Shadcn/ui** - Beautiful, accessible UI components
+- **Framer Motion** - Smooth animations and transitions
+- **React Router** - Client-side routing
+- **TanStack Query** - Powerful data synchronization for React
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### Backend & Infrastructure
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+- **Supabase** - PostgreSQL database, authentication, and real-time subscriptions
+- **React Hook Form** - Performant forms with easy validation
+- **Zod** - TypeScript-first schema validation
 
-# Step 3: Install the necessary dependencies.
-npm i
+### Development Tools
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+- **ESLint** - Code linting and formatting
+- **TypeScript** - Type checking
+- **Vite** - Development server and build optimization
+
+## Architecture
+
+The application follows a modern React architecture with:
+
+- Component-based structure with reusable UI elements
+- Route-based navigation with protected admin routes
+- API integration via Supabase for data persistence
+- Responsive design optimized for all devices
+- TypeScript for enhanced developer experience and reliability
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (version 18 or higher)
+- npm or bun package manager
+
+### Installation
+
+1. **Clone the repository**
+
+   ```bash
+   git clone <YOUR_GIT_URL>
+   cd prime-ventures-real-estate
+   ```
+
+2. **Install dependencies**
+
+   ```bash
+   npm install
+   # or
+   bun install
+   ```
+
+3. **Environment Setup**
+   Create a `.env.local` file in the root directory and add your Supabase credentials:
+
+   ```env
+   VITE_SUPABASE_URL=your_supabase_url
+   VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+   ```
+
+4. **Start the development server**
+
+   ```bash
+   npm run dev
+   # or
+   bun run dev
+   ```
+
+5. **Open your browser**
+   Navigate to `http://localhost:5173` to view the application.
+
+### Build for Production
+
+```bash
+npm run build
 ```
 
-**Edit a file directly in GitHub**
+The built files will be in the `dist` directory, ready for deployment.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Project Structure
 
-**Use GitHub Codespaces**
+```
+src/
+├── components/          # Reusable UI components
+│   ├── ui/             # Shadcn/ui components
+│   ├── properties/     # Property-related components
+│   └── ...
+├── pages/              # Route components
+│   ├── admin/          # Admin dashboard pages
+│   └── ...
+├── hooks/              # Custom React hooks
+├── data/               # Static data and constants
+├── assets/             # Images and static assets
+└── lib/                # Utility functions and configurations
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Available Scripts
 
-## What technologies are used for this project?
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build locally
+- `npm run lint` - Run ESLint for code quality checks
 
-This project is built with:
+## Deployment
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+This project can be deployed to various platforms:
 
-## How can I deploy this project?
+- **Vercel**: Connect your GitHub repository for automatic deployments
+- **Netlify**: Drag-and-drop the `dist` folder or connect via Git
+- **Railway**: Deploy with Docker or Node.js
+- **AWS/GCP/Azure**: Use static hosting services
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## Contributing
 
-## Can I connect a custom domain to my Lovable project?
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-Yes, you can!
+## License
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+This project is private and proprietary to Prime Ventures Holding.
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## Contact
+
+For questions or support, please contact our development team or visit our website.
+
+---
+
+**Prime Ventures Holding** - Building Africa's Real Estate Future

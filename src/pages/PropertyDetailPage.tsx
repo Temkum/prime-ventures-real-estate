@@ -1,6 +1,7 @@
-import { useState } from 'react'; // Added useState for media toggling
+import { useState } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import DOMPurify from 'dompurify';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
   Bed,
@@ -13,8 +14,8 @@ import {
   Share2,
   Heart,
   AlertCircle,
-  Play, // Added for video icon
-  Image as ImageIcon, // Renamed to avoid conflict
+  Play,
+  Image as ImageIcon,
 } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -30,8 +31,6 @@ const PropertyDetailPage = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const { data: property, isLoading, isError, error } = useProperty(id || '');
-
-  // State to track which media is being viewed
   const [activeMedia, setActiveMedia] = useState<'image' | 'video'>('image');
 
   const formatPrice = (price: number, currency: string) => {
@@ -66,290 +65,256 @@ const PropertyDetailPage = () => {
     }
   };
 
-  const handleContact = () => {
-    navigate('/#contact');
-  };
-
   if (isLoading) {
     return (
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen bg-[#FAFAFA]">
         <Header />
-        <main className="flex-1 pt-24 pb-16">
-          <div className="container mx-auto px-6">
-            <Skeleton className="h-6 w-32 mb-6" />
-            <Skeleton className="aspect-[16/9] w-full max-w-4xl mb-8 rounded-lg" />
-            <div className="grid lg:grid-cols-3 gap-8">
-              <div className="lg:col-span-2 space-y-4">
-                <Skeleton className="h-10 w-3/4" />
-                <Skeleton className="h-6 w-1/2" />
-                <Skeleton className="h-32 w-full" />
-              </div>
-              <div>
-                <Skeleton className="h-64 w-full rounded-lg" />
-              </div>
+        <main className="pt-32 pb-16 container mx-auto px-6">
+          <Skeleton className="h-4 w-32 mb-8 bg-[#1A1A1A]/5" />
+          <Skeleton className="aspect-[21/9] w-full mb-12 bg-[#1A1A1A]/5" />
+          <div className="grid lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-8 space-y-6">
+              <Skeleton className="h-12 w-3/4 bg-[#1A1A1A]/5" />
+              <Skeleton className="h-64 w-full bg-[#1A1A1A]/5" />
             </div>
           </div>
         </main>
-        <Footer />
       </div>
     );
   }
 
   if (isError || !property) {
     return (
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen bg-[#FAFAFA] flex flex-col text-[#1A1A1A]">
         <Header />
-        <main className="flex-1 pt-24 pb-16">
-          <div className="container mx-auto px-6">
-            <Link
-              to="/properties"
-              className="inline-flex items-center gap-2 text-cream-muted hover:text-gold transition-colors text-sm mb-8"
+        <main className="flex-1 pt-32 flex items-center justify-center">
+          <div className="text-center">
+            <AlertCircle
+              size={48}
+              className="mx-auto text-[#B8860B] mb-6"
+              strokeWidth={1}
+            />
+            <h1 className="font-serif text-4xl mb-4">Estate Not Found</h1>
+            <Button
+              asChild
+              variant="link"
+              className="text-[#B8860B] uppercase tracking-widest text-xs"
             >
-              <ArrowLeft size={16} />
-              Back to Properties
-            </Link>
-
-            <div className="flex flex-col items-center justify-center py-16 text-center">
-              <AlertCircle size={64} className="text-destructive mb-6" />
-              <h1 className="font-display text-3xl font-medium mb-4">
-                Property Not Found
-              </h1>
-              <p className="text-cream-muted max-w-md mb-8">
-                {error?.message ||
-                  "The property you're looking for doesn't exist or has been removed."}
-              </p>
-              <Button
-                asChild
-                className="bg-gold text-primary-foreground hover:bg-gold/90"
-              >
-                <Link to="/properties">Browse All Properties</Link>
-              </Button>
-            </div>
+              <Link to="/properties">Return to Portfolio</Link>
+            </Button>
           </div>
         </main>
-        <Footer />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[#FAFAFA] text-[#1A1A1A]">
       <Header />
 
-      <main className="flex-1 pt-24 pb-16">
+      <main className="flex-1 pt-32 pb-24">
         <div className="container mx-auto px-6">
-          <div className="mb-6">
+          {/* Breadcrumb */}
+          <div className="mb-10">
             <Link
               to="/properties"
-              className="inline-flex items-center gap-2 text-cream-muted hover:text-gold transition-colors text-sm"
+              className="group inline-flex items-center gap-3 text-[#1A1A1A]/40 hover:text-[#B8860B] transition-all text-[10px] uppercase tracking-[0.2em] font-bold"
             >
-              <ArrowLeft size={16} />
-              Back to Properties
+              <ArrowLeft
+                size={14}
+                className="group-hover:-translate-x-2 transition-transform"
+              />
+              Back to Portfolio
             </Link>
           </div>
 
-          {/* --- UPDATED MEDIA GALLERY --- */}
-          <div className="relative aspect-[16/9] max-w-5xl mb-8 rounded-lg overflow-hidden bg-black shadow-2xl">
-            {activeMedia === 'image' ? (
-              property.featured_image_url ? (
-                <img
+          {/* Luxury Gallery Frame */}
+          <div className="relative aspect-[21/9] w-full mb-16 overflow-hidden bg-[#F5F5F5] shadow-[0_30px_100px_rgba(0,0,0,0.05)]">
+            <AnimatePresence mode="wait">
+              {activeMedia === 'image' ? (
+                <motion.img
+                  key="img"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
                   src={property.featured_image_url}
-                  alt={property.title}
-                  className="w-full h-full object-cover transition-opacity duration-500"
+                  className="w-full h-full object-cover grayscale-[10%] hover:grayscale-0 transition-all duration-1000"
                 />
               ) : (
-                <div className="w-full h-full bg-muted flex items-center justify-center">
-                  <span className="text-muted-foreground text-lg">
-                    No Image Available
-                  </span>
-                </div>
-              )
-            ) : (
-              <div className="w-full h-full flex items-center justify-center">
-                <video
-                  src={property.video_url}
-                  controls
-                  className="w-full h-full object-contain"
-                  autoPlay
-                />
-              </div>
-            )}
-
-            {/* Media Toggles (Only show if both exist) */}
-            {property.featured_image_url && property.video_url && (
-              <div className="absolute bottom-4 right-4 flex gap-2 bg-black/40 backdrop-blur-md p-1.5 rounded-full border border-white/10">
-                <Button
-                  size="sm"
-                  variant={activeMedia === 'image' ? 'default' : 'ghost'}
-                  className={`rounded-full gap-2 transition-all ${activeMedia === 'image' ? 'bg-gold text-primary-foreground' : 'text-white hover:bg-white/10'}`}
-                  onClick={() => setActiveMedia('image')}
+                <motion.div
+                  key="vid"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="w-full h-full"
                 >
-                  <ImageIcon size={16} />
-                  Photos
-                </Button>
-                <Button
-                  size="sm"
-                  variant={activeMedia === 'video' ? 'default' : 'ghost'}
-                  className={`rounded-full gap-2 transition-all ${activeMedia === 'video' ? 'bg-gold text-primary-foreground' : 'text-white hover:bg-white/10'}`}
-                  onClick={() => setActiveMedia('video')}
-                >
-                  <Play size={16} fill="currentColor" />
-                  Video
-                </Button>
-              </div>
-            )}
+                  <video
+                    src={property.video_url}
+                    controls
+                    className="w-full h-full object-cover"
+                    autoPlay
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
 
-            {/* Badges */}
-            <div className="absolute top-4 left-4 flex gap-2">
-              <Badge className="bg-gold text-primary-foreground uppercase text-sm tracking-wider px-3 py-1">
+            {/* Float Controls */}
+            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-4 bg-white/80 backdrop-blur-md px-6 py-3 rounded-full border border-white shadow-xl">
+              <button
+                onClick={() => setActiveMedia('image')}
+                className={`flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold transition-colors ${activeMedia === 'image' ? 'text-[#B8860B]' : 'text-[#1A1A1A]/40'}`}
+              >
+                <ImageIcon size={14} /> Photography
+              </button>
+              <div className="w-[1px] h-4 bg-[#1A1A1A]/10" />
+              <button
+                onClick={() => setActiveMedia('video')}
+                className={`flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold transition-colors ${activeMedia === 'video' ? 'text-[#B8860B]' : 'text-[#1A1A1A]/40'}`}
+              >
+                <Play size={14} /> Cinema
+              </button>
+            </div>
+
+            <div className="absolute top-8 left-8 flex gap-3">
+              <Badge className="bg-[#B8860B] text-white rounded-none px-4 py-2 text-[10px] uppercase tracking-widest border-none">
                 For {property.type}
               </Badge>
-              <Badge
-                variant="secondary"
-                className="bg-secondary text-secondary-foreground uppercase text-sm tracking-wider px-3 py-1"
-              >
-                {property.status}
-              </Badge>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="absolute top-4 right-4 flex gap-2">
-              <Button
-                variant="secondary"
-                size="icon"
-                onClick={handleShare}
-                className="bg-background/80 backdrop-blur-sm hover:bg-background"
-              >
-                <Share2 size={18} />
-              </Button>
-              <Button
-                variant="secondary"
-                size="icon"
-                className="bg-background/80 backdrop-blur-sm hover:bg-background"
-              >
-                <Heart size={18} />
-              </Button>
             </div>
           </div>
-          {/* --- END MEDIA GALLERY --- */}
 
-          {/* Content Grid */}
-          <div className="grid lg:grid-cols-3 gap-8 max-w-5xl">
-            <div className="lg:col-span-2 space-y-8">
-              <div>
-                <h1 className="font-display text-3xl md:text-4xl font-medium mb-3">
-                  {property.title}
-                </h1>
-                {(property.city || property.address) && (
-                  <p className="text-cream-muted text-lg flex items-center gap-2">
-                    <MapPin size={20} className="text-gold" />
-                    {property.address && `${property.address}, `}
-                    {property.city && `${property.city}, `}
-                    {property.country}
-                  </p>
-                )}
-              </div>
-
-              <div className="flex flex-wrap gap-6 py-6 border-y border-border">
-                {property.bedrooms !== null && (
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-lg bg-secondary flex items-center justify-center">
-                      <Bed size={24} className="text-gold" />
-                    </div>
-                    <div>
-                      <p className="font-display text-xl font-medium">
-                        {property.bedrooms}
-                      </p>
-                      <p className="text-cream-muted text-sm">Bedrooms</p>
-                    </div>
+          <div className="grid lg:grid-cols-12 gap-16">
+            {/* Primary Details */}
+            <div className="lg:col-span-8 space-y-16">
+              <section>
+                <div className="flex justify-between items-start mb-8">
+                  <h1 className="font-serif text-4xl md:text-6xl leading-tight max-w-2xl">
+                    {property.title}
+                  </h1>
+                  <div className="flex gap-4">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={handleShare}
+                      className="rounded-full border-[#1A1A1A]/50 hover:border-[#B8860B] transition-colors group"
+                      title="Share this property"
+                    >
+                      <Share2
+                        size={18}
+                        className="text-white group-hover:text-[#B8860B]"
+                      />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="rounded-full border-[#1A1A1A]/10 hover:border-[#B8860B] transition-colors group"
+                      title="Add to favorites"
+                    >
+                      <Heart
+                        size={18}
+                        className="text-white group-hover:text-[#B8860B]"
+                      />
+                    </Button>
                   </div>
-                )}
-                {property.bathrooms !== null && (
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-lg bg-secondary flex items-center justify-center">
-                      <Bath size={24} className="text-gold" />
-                    </div>
-                    <div>
-                      <p className="font-display text-xl font-medium">
-                        {property.bathrooms}
-                      </p>
-                      <p className="text-cream-muted text-sm">Bathrooms</p>
-                    </div>
-                  </div>
-                )}
-                {property.area_sqm !== null && (
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-lg bg-secondary flex items-center justify-center">
-                      <Maximize2 size={24} className="text-gold" />
-                    </div>
-                    <div>
-                      <p className="font-display text-xl font-medium">
-                        {property.area_sqm}
-                      </p>
-                      <p className="text-cream-muted text-sm">Square Meters</p>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {property.description && (
-                <div>
-                  <h2 className="font-display text-2xl font-medium mb-4">
-                    Description
-                  </h2>
-                  <div
-                    className="text-cream-muted leading-relaxed"
-                    dangerouslySetInnerHTML={{
-                      __html: DOMPurify.sanitize(property.description || ''),
-                    }}
-                  />
                 </div>
-              )}
 
-              <div className="flex items-center gap-2 text-cream-muted text-sm">
-                <Calendar size={16} />
-                Listed on {formatDate(property.created_at)}
+                <p className="flex items-center gap-3 text-[#1A1A1A]/40 text-sm tracking-widest uppercase mb-12">
+                  <MapPin
+                    size={16}
+                    className="text-[#B8860B]"
+                    strokeWidth={1.5}
+                  />
+                  {property.address && `${property.address}, `} {property.city},{' '}
+                  {property.country}
+                </p>
+
+                {/* Architectural Stats Grid */}
+                <div className="grid grid-cols-3 border-y border-[#1A1A1A]/5 py-12">
+                  <div className="text-center border-r border-[#1A1A1A]/5">
+                    <Bed size={24} className="mx-auto text-[#B8860B] mb-3" />
+                    <p className="font-serif text-3xl mb-2">
+                      {property.bedrooms}
+                    </p>
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-[#1A1A1A]/40">
+                      Bedrooms
+                    </p>
+                  </div>
+                  <div className="text-center border-r border-[#1A1A1A]/5">
+                    <Bath size={24} className="mx-auto text-[#B8860B] mb-3" />
+                    <p className="font-serif text-3xl mb-2">
+                      {property.bathrooms}
+                    </p>
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-[#1A1A1A]/40">
+                      Bathrooms
+                    </p>
+                  </div>
+                  <div className="text-center">
+                    <Maximize2
+                      size={24}
+                      className="mx-auto text-[#B8860B] mb-3"
+                    />
+                    <p className="font-serif text-3xl mb-2">
+                      {property.area_sqm}m²
+                    </p>
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-[#1A1A1A]/40">
+                      Living Space
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              <section className="prose prose-slate max-w-none">
+                <h2 className="font-serif text-2xl mb-8">The Narrative</h2>
+                <div
+                  className="font-sans text-[#1A1A1A]/60 leading-[1.8] text-lg"
+                  dangerouslySetInnerHTML={{
+                    __html: DOMPurify.sanitize(property.description || ''),
+                  }}
+                />
+              </section>
+
+              <div className="flex items-center gap-3 text-[10px] uppercase tracking-widest text-[#1A1A1A]/30 pt-8">
+                <Calendar size={14} /> Curator Note: Listed{' '}
+                {formatDate(property.created_at)}
               </div>
             </div>
 
-            <div className="lg:col-span-1">
-              <div className="sticky top-28 bg-card border border-border rounded-lg p-6 space-y-6">
-                <div>
-                  <p className="text-cream-muted text-sm mb-1">
-                    {property.type === 'sale'
-                      ? 'Selling Price'
-                      : 'Monthly Rent'}
+            {/* Transaction Sidebar */}
+            <div className="lg:col-span-4">
+              <div className="sticky top-32 bg-white border border-[#1A1A1A]/5 p-10 shadow-[0_40px_80px_rgba(0,0,0,0.03)]">
+                <div className="mb-10">
+                  <p className="text-[10px] uppercase tracking-[0.3em] text-[#1A1A1A]/40 mb-4 font-bold">
+                    Inquiry Value
                   </p>
-                  <p className="font-display text-3xl text-gold font-medium">
+                  <p className="font-serif text-4xl text-[#1A1A1A]">
                     {formatPrice(property.price, property.currency)}
                   </p>
                   {property.type === 'rent' && (
-                    <p className="text-cream-muted text-sm">per month</p>
+                    <span className="text-xs text-[#1A1A1A]/40 tracking-widest uppercase">
+                      / Month
+                    </span>
                   )}
                 </div>
 
-                <div className="space-y-3">
+                <div className="space-y-4">
                   <Button
-                    onClick={handleContact}
-                    className="w-full bg-gold text-primary-foreground hover:bg-gold/90"
+                    onClick={() => navigate('/#contact')}
+                    className="w-full py-7 bg-[#1A1A1A] text-white hover:bg-[#B8860B] transition-all rounded-none text-sm uppercase tracking-[0.2em] font-bold"
                   >
-                    <Phone size={18} className="mr-2" />
-                    Contact Agent
+                    <Phone size={14} className="mr-3" /> Secure Consultation
                   </Button>
                   <Button
                     variant="outline"
-                    className="w-full border-gold text-gold hover:bg-gold hover:text-primary-foreground"
+                    className="w-full py-7 border-[#1A1A1A]/10 text-white hover:bg-[#1A1A1A] hover:text-white transition-all rounded-none text-sm uppercase tracking-[0.2em] font-bold"
                     asChild
                   >
                     <a href="mailto:info@primeventuresholdingsltd.com">
-                      <Mail size={18} className="mr-2" />
-                      Send Email
+                      <Mail size={14} className="mr-3" /> Private Inquiry
                     </a>
                   </Button>
                 </div>
 
-                <p className="text-cream-muted text-xs text-center">
-                  Property ID: {property.id.slice(0, 8).toUpperCase()}
+                <p className="mt-8 pt-8 border-t border-[#1A1A1A]/5 text-[#1A1A1A]/30 text-[9px] text-center uppercase tracking-widest">
+                  Ref: {property.id.slice(0, 8).toUpperCase()}
                 </p>
               </div>
             </div>

@@ -18,7 +18,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-40 bg-[#0A0A0A] text-white">
+    <section id="contact" className="py-24 md:py-40 bg-white text-gray-900">
       <div className="container mx-auto px-6">
         <div className="grid lg:grid-cols-12 gap-16 lg:gap-24">
           {/* Information Column */}
@@ -27,15 +27,15 @@ const Contact = () => {
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              className="font-sans text-[15px] text-[#C5A059] tracking-[0.4em] uppercase mb-8"
+              className="font-sans text-sm text-gold tracking-[0.4em] uppercase mb-8 font-medium"
             >
               Contact
             </motion.p>
-            <h2 className="font-serif text-4xl md:text-6xl leading-tight mb-10">
+            <h2 className="font-serif text-3xl md:text-4xl leading-tight mb-10">
               Let's Discuss Your <br />
-              <span className="italic">Portfolio Goals</span>
+              <span className="italic font-light">Portfolio Goals</span>
             </h2>
-            <p className="font-sans text-white/40 mb-16 leading-relaxed max-w-sm">
+            <p className="font-sans text-gray-600 mb-16 leading-relaxed max-w-sm text-lg">
               Ready to invest in Africa's real estate market? Our team provides
               personalized guidance for exclusive acquisitions.
             </p>
@@ -51,17 +51,16 @@ const Contact = () => {
                 },
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-6 group">
-                  <div className="p-3 bg-white/5 border border-white/10 group-hover:border-[#C5A059]/50 transition-colors">
-                    <item.icon
-                      className="w-5 h-5 text-[#C5A059]"
-                      strokeWidth={1}
-                    />
+                  <div className="p-3 bg-gray-100 border border-gray-200 group-hover:border-gold/50 transition-colors rounded-lg">
+                    <item.icon className="w-5 h-5 text-gold" strokeWidth={1} />
                   </div>
                   <div>
-                    <p className="text-[10px] uppercase tracking-widest text-white/30 mb-1">
+                    <p className="text-sm uppercase tracking-widest text-gray-500 mb-1">
                       {item.label}
                     </p>
-                    <p className="font-serif text-lg">{item.val}</p>
+                    <p className="font-serif text-lg text-gray-900">
+                      {item.val}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -69,7 +68,7 @@ const Contact = () => {
           </div>
 
           {/* Inquiry Form Column */}
-          <div className="lg:col-span-7 bg-white/[0.02] p-8 md:p-16 border border-white/5 rounded-lg">
+          <div className="lg:col-span-7 bg-gray-50 p-8 md:p-16 border border-gray-200 rounded-lg shadow-sm">
             <form onSubmit={handleSubmit} className="space-y-10">
               <div className="grid md:grid-cols-2 gap-10">
                 <div className="relative">
@@ -80,13 +79,13 @@ const Contact = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
                     }
-                    className="w-full bg-transparent border-b border-white/10 py-3 font-sans text-sm focus:outline-none focus:border-[#C5A059] transition-colors peer placeholder-transparent"
+                    className="w-full bg-white border-b border-gray-300 py-3 font-sans text-sm focus:outline-none focus:border-gold transition-colors peer placeholder-transparent"
                     placeholder="Name"
                     id="name"
                   />
                   <label
                     htmlFor="name"
-                    className="absolute left-0 -top-3.5 text-white/30 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#C5A059]"
+                    className="absolute left-0 -top-3.5 text-gray-500 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-gold"
                   >
                     Full Name
                   </label>
@@ -100,13 +99,13 @@ const Contact = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, email: e.target.value })
                     }
-                    className="w-full bg-transparent border-b border-white/10 py-3 font-sans text-sm focus:outline-none focus:border-[#C5A059] transition-colors peer placeholder-transparent"
+                    className="w-full bg-white border-b border-gray-300 py-3 font-sans text-sm focus:outline-none focus:border-gold transition-colors peer placeholder-transparent"
                     placeholder="Email"
                     id="email"
                   />
                   <label
                     htmlFor="email"
-                    className="absolute left-0 -top-3.5 text-white/30 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#C5A059]"
+                    className="absolute left-0 -top-3.5 text-gray-500 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-gold"
                   >
                     Email Address
                   </label>
@@ -121,13 +120,13 @@ const Contact = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, message: e.target.value })
                   }
-                  className="w-full bg-transparent border-b border-white/10 py-3 font-sans text-sm focus:outline-none focus:border-[#C5A059] transition-colors peer placeholder-transparent resize-none"
+                  className="w-full bg-white border-b border-gray-300 py-3 font-sans text-sm focus:outline-none focus:border-gold transition-colors peer placeholder-transparent resize-none"
                   placeholder="Message"
                   id="message"
                 />
                 <label
                   htmlFor="message"
-                  className="absolute left-0 -top-3.5 text-white/30 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#C5A059]"
+                  className="absolute left-0 -top-3.5 text-gray-500 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-gold"
                 >
                   Your Message
                 </label>
@@ -136,7 +135,7 @@ const Contact = () => {
               <motion.button
                 whileTap={{ scale: 0.98 }}
                 type="submit"
-                className="w-full py-5 bg-[#C5A059] text-black font-bold text-[10px] uppercase tracking-[0.2em] hover:bg-white transition-all duration-500"
+                className="w-full py-5 bg-gold text-white font-bold text-sm uppercase tracking-[0.15em] hover:bg-amber-500 transition-all duration-500 rounded-lg shadow-sm"
               >
                 Submit Inquiry
               </motion.button>

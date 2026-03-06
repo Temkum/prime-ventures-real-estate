@@ -49,7 +49,7 @@ const ContactPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A]">
+    <div className="min-h-screen bg-white">
       <Header />
 
       {/* Hero Section */}
@@ -61,15 +61,15 @@ const ContactPage = () => {
             transition={{ duration: 0.8 }}
             className="text-center"
           >
-            <p className="text-[#C5A059] text-xs md:text-sm font-medium tracking-[0.25em] uppercase mb-6">
+            <p className="text-gold uppercase tracking-[0.25em] text-sm font-medium mb-6">
               Get In Touch
             </p>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-light leading-tight tracking-tight text-white mb-8">
+            <h1 className="text-2xl md:text-3xl lg:text-4xl font-light leading-tight tracking-tight text-gray-900 mb-8">
               Let's Discuss Your
               <br />
               <span className="italic">Portfolio Goals</span>
             </h1>
-            <p className="text-lg md:text-xl text-white/60 leading-relaxed max-w-3xl mx-auto">
+            <p className="text-gray-600 text-lg md:text-xl leading-relaxed max-w-3xl mx-auto">
               Ready to invest in Africa's real estate market? Our team provides
               personalized guidance for exclusive acquisitions and development
               opportunities.
@@ -79,7 +79,7 @@ const ContactPage = () => {
       </section>
 
       {/* Contact Section */}
-      <section className="py-20 px-6">
+      <section className="py-20 px-6 bg-gray-50">
         <div className="container mx-auto max-w-7xl">
           <div className="grid lg:grid-cols-12 gap-16 lg:gap-24">
             {/* Contact Information */}
@@ -90,10 +90,10 @@ const ContactPage = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
               >
-                <h2 className="text-3xl md:text-4xl font-light text-white mb-8">
+                <h2 className="text-2xl md:text-3xl font-light text-gray-900 mb-8">
                   Visit Our Office
                 </h2>
-                <p className="text-white/60 text-lg leading-relaxed mb-12">
+                <p className="text-gray-600 text-lg leading-relaxed mb-12">
                   Located in the heart of Buea, beside Tim Bookshop, our office
                   serves as both a consultation space and a showcase for our
                   current development projects.
@@ -109,20 +109,20 @@ const ContactPage = () => {
                       transition={{ delay: i * 0.1, duration: 0.6 }}
                       className="flex items-start gap-6 group"
                     >
-                      <div className="p-3 bg-white/5 border border-white/10 group-hover:border-[#C5A059]/50 transition-colors rounded-lg flex-shrink-0">
+                      <div className="p-3 bg-gray-100 border border-gray-200 group-hover:border-gold/50 transition-colors rounded-lg flex-shrink-0">
                         <item.icon
-                          className="w-6 h-6 text-[#C5A059]"
+                          className="w-6 h-6 text-gold"
                           strokeWidth={1.5}
                         />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[10px] uppercase tracking-widest text-white/30 mb-1">
+                        <p className="text-sm uppercase tracking-widest text-gray-500 mb-1">
                           {item.label}
                         </p>
-                        <p className="font-serif text-lg text-white mb-1">
+                        <p className="font-serif text-lg text-gray-900 mb-1">
                           {item.value}
                         </p>
-                        <p className="text-white/50 text-sm">
+                        <p className="text-gray-600 text-sm">
                           {item.description}
                         </p>
                       </div>
@@ -139,13 +139,13 @@ const ContactPage = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
-                className="bg-white/[0.02] border border-white/5 rounded-lg p-8 md:p-12"
+                className="bg-white border border-gray-200 rounded-lg p-8 md:p-16 shadow-sm"
               >
                 <div className="mb-8">
-                  <h3 className="text-2xl md:text-3xl font-light text-white mb-4">
+                  <h3 className="text-2xl md:text-3xl font-light text-gray-900 mb-4">
                     Send Us a Message
                   </h3>
-                  <p className="text-white/60 leading-relaxed">
+                  <p className="text-gray-600 leading-relaxed">
                     Fill out the form below and we'll get back to you within 24
                     hours.
                   </p>
@@ -161,13 +161,13 @@ const ContactPage = () => {
                         onChange={(e) =>
                           setFormData({ ...formData, name: e.target.value })
                         }
-                        className="w-full bg-transparent border-b border-white/10 py-4 font-sans text-sm focus:outline-none focus:border-[#C5A059] transition-colors peer placeholder-transparent"
+                        className="w-full bg-white border-b border-gray-300 py-4 font-sans text-sm focus:outline-none focus:border-gold transition-colors peer placeholder-transparent"
                         placeholder="Full Name"
                         id="name"
                       />
                       <label
                         htmlFor="name"
-                        className="absolute left-0 -top-3.5 text-white/30 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-4 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#C5A059]"
+                        className="absolute left-0 -top-3.5 text-gray-500 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-4 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-gold"
                       >
                         Full Name
                       </label>
@@ -181,13 +181,13 @@ const ContactPage = () => {
                         onChange={(e) =>
                           setFormData({ ...formData, email: e.target.value })
                         }
-                        className="w-full bg-transparent border-b border-white/10 py-4 font-sans text-sm focus:outline-none focus:border-[#C5A059] transition-colors peer placeholder-transparent"
+                        className="w-full bg-white border-b border-gray-300 py-4 font-sans text-sm focus:outline-none focus:border-gold transition-colors peer placeholder-transparent"
                         placeholder="Email Address"
                         id="email"
                       />
                       <label
                         htmlFor="email"
-                        className="absolute left-0 -top-3.5 text-white/30 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-4 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#C5A059]"
+                        className="absolute left-0 -top-3.5 text-gray-500 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-4 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-gold"
                       >
                         Email Address
                       </label>
@@ -202,13 +202,13 @@ const ContactPage = () => {
                         onChange={(e) =>
                           setFormData({ ...formData, phone: e.target.value })
                         }
-                        className="w-full bg-transparent border-b border-white/10 py-4 font-sans text-sm focus:outline-none focus:border-[#C5A059] transition-colors peer placeholder-transparent"
+                        className="w-full bg-white border-b border-gray-300 py-4 font-sans text-sm focus:outline-none focus:border-gold transition-colors peer placeholder-transparent"
                         placeholder="Phone Number"
                         id="phone"
                       />
                       <label
                         htmlFor="phone"
-                        className="absolute left-0 -top-3.5 text-white/30 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-4 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#C5A059]"
+                        className="absolute left-0 -top-3.5 text-gray-500 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-4 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-gold"
                       >
                         Phone Number (Optional)
                       </label>
@@ -220,7 +220,7 @@ const ContactPage = () => {
                         onChange={(e) =>
                           setFormData({ ...formData, service: e.target.value })
                         }
-                        className="w-full bg-black/5 border-b border-white/10 py-4 font-sans text-sm text-white focus:outline-none focus:border-[#C5A059] transition-colors peer placeholder-transparent appearance-none"
+                        className="w-full bg-white border-b border-gray-300 py-4 font-sans text-sm text-gray-900 focus:outline-none focus:border-gold transition-colors peer placeholder-transparent appearance-none"
                         id="service"
                       >
                         <option value="" disabled>
@@ -236,7 +236,7 @@ const ContactPage = () => {
                       </select>
                       <label
                         htmlFor="service"
-                        className="absolute left-0 -top-3.5 text-white/30 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-4 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#C5A059]"
+                        className="absolute left-0 -top-3.5 text-gray-500 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-4 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-gold"
                       >
                         Service Interested In
                       </label>
@@ -251,13 +251,13 @@ const ContactPage = () => {
                       onChange={(e) =>
                         setFormData({ ...formData, message: e.target.value })
                       }
-                      className="w-full bg-transparent border-b border-white/10 py-4 font-sans text-sm focus:outline-none focus:border-[#C5A059] transition-colors peer placeholder-transparent resize-none"
+                      className="w-full bg-white border-b border-gray-300 py-4 font-sans text-sm focus:outline-none focus:border-gold transition-colors peer placeholder-transparent resize-none"
                       placeholder="Tell us about your project or inquiry"
                       id="message"
                     />
                     <label
                       htmlFor="message"
-                      className="absolute left-0 -top-3.5 text-white/30 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-4 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#C5A059]"
+                      className="absolute left-0 -top-3.5 text-gray-500 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-gold"
                     >
                       Your Message
                     </label>
@@ -266,7 +266,7 @@ const ContactPage = () => {
                   <motion.button
                     whileTap={{ scale: 0.98 }}
                     type="submit"
-                    className="w-full py-5 bg-[#C5A059] text-black font-bold text-sm uppercase tracking-[0.15em] hover:bg-white transition-all duration-500 rounded-lg"
+                    className="w-full py-5 bg-gold text-white font-bold text-sm uppercase tracking-[0.15em] hover:bg-amber-500 transition-all duration-500 rounded-lg shadow-sm"
                   >
                     Send Message
                   </motion.button>
@@ -287,16 +287,16 @@ const ContactPage = () => {
             transition={{ duration: 0.8 }}
             className="text-center"
           >
-            <div className="bg-white/[0.02] border border-white/5 rounded-lg p-12 md:p-20">
-              <h3 className="text-2xl md:text-3xl font-light text-white mb-4">
+            <div className="bg-gray-50 border border-gray-200 rounded-lg p-12 md:p-20">
+              <h3 className="text-2xl md:text-3xl font-light text-gray-900 mb-4">
                 Find Us in Buea
               </h3>
-              <p className="text-white/60 text-lg mb-8">
+              <p className="text-gray-600 text-lg mb-8">
                 Located in Great Soppo, we're easily accessible from major
                 routes.
               </p>
-              <div className="w-full h-64 bg-white/5 rounded-lg flex items-center justify-center">
-                <p className="text-white/40">Interactive Map Coming Soon</p>
+              <div className="w-full h-64 bg-gray-200 rounded-lg flex items-center justify-center">
+                <p className="text-gray-500">Interactive Map Coming Soon</p>
               </div>
             </div>
           </motion.div>

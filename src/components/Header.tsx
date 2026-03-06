@@ -12,6 +12,8 @@ const Header = () => {
     { label: 'Services', href: '/services' },
     { label: 'Properties', href: '/properties' },
     { label: 'About', href: '/about' },
+    { label: 'Team', href: '/team' },
+    { label: 'Careers', href: '/careers' },
     { label: 'Contact', href: '/contact' },
   ];
 

@@ -12,6 +12,8 @@ import LoginPage from './pages/LoginPage';
 import ServicesPage from './pages/ServicesPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
+import CareersPage from './pages/CareersPage';
+import TeamPage from './pages/TeamPage';
 import NotFound from './pages/NotFound';
 
 // Admin pages
@@ -34,6 +36,8 @@ const App = () => (
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/careers" element={<CareersPage />} />
+          <Route path="/team" element={<TeamPage />} />
           <Route path="/properties" element={<PropertiesPage />} />
           <Route path="/properties/:id" element={<PropertyDetailPage />} />
 

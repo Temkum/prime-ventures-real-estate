@@ -49,13 +49,13 @@ export function PropertyCard({ property }: PropertyCardProps) {
         </div>
 
         {/* Content */}
-        <CardContent className="p-5">
-          <h3 className="font-display text-lg font-medium mb-2 group-hover:text-gold transition-colors line-clamp-1">
+        <CardContent className="p-5 bg-slate-100 text-charcoal">
+          <h3 className="font-display text-lg font-medium mb-2 group-hover:text-gold transition-colors line-clamp-1 ">
             {property.title}
           </h3>
 
           {(property.city || property.address) && (
-            <p className="font-body text-cream-muted text-sm mb-3 flex items-center gap-1.5">
+            <p className="font-body text-charcoal text-sm mb-3 flex items-center gap-1.5">
               <MapPin size={14} className="text-gold shrink-0" />
               <span className="line-clamp-1">
                 {property.address ? `${property.address}, ` : ''}
@@ -65,7 +65,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
           )}
 
           {/* Features */}
-          <div className="flex items-center gap-4 mb-4 text-cream-muted text-sm">
+          <div className="flex items-center gap-4 mb-4 text-sm text-charcoal">
             {property.bedrooms !== null && (
               <span className="flex items-center gap-1.5">
                 <Bed size={16} />
@@ -91,7 +91,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
           <p className="font-display text-xl text-gold font-medium">
             {formatPrice(property.price, property.currency)}
             {property.type === 'rent' && (
-              <span className="text-sm text-cream-muted">/month</span>
+              <span className="text-sm text-charcoal">/month</span>
             )}
           </p>
         </CardContent>

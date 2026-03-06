@@ -52,6 +52,12 @@ const Footer = () => {
               >
                 Contact
               </NavLink>
+              <NavLink
+                to="/careers"
+                className="font-body text-sm text-gray-600 hover:text-gold transition-colors"
+              >
+                Careers
+              </NavLink>
               <Link
                 to="/admin/dashboard"
                 className="font-body text-sm text-gray-600 hover:text-gold transition-colors"

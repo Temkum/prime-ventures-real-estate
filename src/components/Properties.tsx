@@ -1,33 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import propertyVilla from '@/assets/property-villa.jpg';
-import propertyApartments from '@/assets/property-apartments.jpg';
-import propertyCommercial from '@/assets/property-commercial.jpg';
-
-const properties = [
-  {
-    image: propertyVilla,
-    category: 'Residential',
-    title: 'Luxury Villa Collection',
-    location: 'Limbe, Southwest Region',
-    price: 'From 150,000,000 FCFA',
-  },
-  {
-    image: propertyApartments,
-    category: 'Apartments',
-    title: 'Modern Living Complex',
-    location: 'Buea, Southwest Region',
-    price: 'From 85,000,000 FCFA',
-  },
-  {
-    image: propertyCommercial,
-    category: 'Commercial',
-    title: 'Premium Office Tower',
-    location: 'Molyko, Buea',
-    price: 'From 350,000,000 FCFA',
-  },
-];
+import { properties } from '@/data/properties';
 
 const Properties = () => {
   return (

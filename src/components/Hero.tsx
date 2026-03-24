@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import heroCityscape from '@/assets/hero-cityscape.jpg';
+import heroCityscape from '@/assets/buildings.webp';
 import { Link } from 'react-router-dom';
 
 const Hero = () => {

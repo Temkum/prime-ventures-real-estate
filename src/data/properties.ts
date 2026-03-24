@@ -1,6 +1,6 @@
-import propertyVilla from '@/assets/property-villa.jpg';
-import propertyApartments from '@/assets/property-apartments.jpg';
-import propertyCommercial from '@/assets/property-commercial.jpg';
+import propertyVilla from '@/assets/property-villa.webp';
+import propertyApartments from '@/assets/property-apartments.webp';
+import propertyCommercial from '@/assets/property-commercial.webp';
 
 export const properties = [
   {
